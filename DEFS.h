@@ -10,9 +10,9 @@ enum ActionType // Supported user actions
 	ADD_CARD,
 	EXIT,
 	TO_PLAY_MODE,
-	COPY_CARD,
-	CUT_CARD,
-	PASTE_CARD,
+	COPY_CARD, //not req
+	CUT_CARD,  //not req
+	PASTE_CARD, //not req
 	DELETE_CARD,
 	SAVE_GRID,
 	LOAD_GRID,

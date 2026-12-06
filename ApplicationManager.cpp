@@ -1,10 +1,16 @@
 #include "ApplicationManager.h"
 #include "Grid.h"
-
-// Actions Includes
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
-
+#include "ExitAction.h"
+#include "InputDiceValueAction.h"
+#include "LoadGridAction.h"
+#include "NewGameAction.h"
+#include "RollDiceAction.h"
+#include "SaveGridAction.h"
+#include "ToPlayModeAction.h"
+#include "ToDesignModeAction.h"
+#include "Action.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -63,6 +69,33 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 
     case TO_DESIGN_MODE:
         pOut->CreateDesignModeToolBar();
+        break;
+
+    case DELETE_CARD:
+        //todo
+        break;
+          
+    case SAVE_GRID:
+        //todo
+         break;
+    case LOAD_GRID:
+        //todo
+        break;
+
+    case  EXIT_playmode:
+        //todo
+        break;
+   
+    case  ROLL_DICE:
+        //todo
+        break;
+
+    case New_game:
+        //todo
+        break;
+          
+    case  Input_Dice_value:
+        //todo
         break;
 
     case EXIT:
