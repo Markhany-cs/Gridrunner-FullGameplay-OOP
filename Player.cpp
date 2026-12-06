@@ -91,7 +91,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	// 6- Apply() the game object of the reached cell
 	if (pCell->HasElevator())
 	{
-     
+	
 	}
 	else if (pCell->HasCard())
 	{
