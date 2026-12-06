@@ -6,11 +6,11 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 {
 	this->pCell = pCell;
 	this->turnCount = 0;
+	justRolledDiceNum = 0;
 
-	// Make all the needed initialization or validations
 }
 
-// ====== Setters and Getters ======
+// ======================================= Setters and Getters ======================================================================
 
 void Player::SetCell(Cell * cell)
 {
@@ -24,8 +24,8 @@ Cell* Player::GetCell() const
 
 void Player::SetWallet(int wallet)
 {
+	if(wallet>=0)
 	this->wallet = wallet;
-	// Make any needed validations
 }
 
 int Player::GetWallet() const
@@ -38,54 +38,70 @@ int Player::GetTurnCount() const
 	return turnCount;
 }
 
-// ====== Drawing Functions ======
+// =========================================== Drawing Functions ======================================================================
 
 void Player::Draw(Output* pOut) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
-
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 
 	///TODO: use the appropriate output function to draw the player with "playerColor"
+	//Done by Mark
 
 }
 
 void Player::ClearDrawing(Output* pOut) const
 {
 	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
-	
+	pOut->DrawPlayer(pCell->GetCellPosition(), 0, cellColor);
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+	//Done by Mark
 
 }
 
-// ====== Game Functions ======
+// ============================================================ Game Functions =====================================================
 
 void Player::Move(Grid * pGrid, int diceNumber)
 {
 
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
-
-
-	// == Here are some guideline steps (numbered below) to implement this function ==
-
-
-	// 1- Increment the turnCount because calling Move() means that the player has rolled the dice once
+	//Done by Mark
 	
+	// 1- Increment the turnCount 
+	turnCount++;
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
-	//    If yes, recharge wallet and reset the turnCount and return from the function (do NOT move)
-	
-	// 3- Set the justRolledDiceNum with the passed diceNumber
+	if (turnCount == 4)
+	{
+		justRolledDiceNum = diceNumber;
+		wallet += justRolledDiceNum;
+		turnCount = 0;
+		return;
+	}
+	else
+	{
+		justRolledDiceNum = diceNumber;
+		pCell->GetCellPosition().AddCellNum(justRolledDiceNum);
+		stepCount = stepCount + justRolledDiceNum;
 
-	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
-	//    Using the appropriate function of CellPosition class to update "pos"
+	}
+	//3-Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos"
+	pGrid->UpdatePlayerCell(this, pCell->GetCellPosition());
 
-	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
-	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
-
-	// 6- Apply() the game object of the reached cell (if any)
-
-	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
-
+	// 6- Apply() the game object of the reached cell
+	if (pCell->HasElevator())
+	{
+     
+	}
+	else if (pCell->HasCard())
+	{
+	//Kerolos should complete this part
+	}
+	//7- Check if the player reached the end cell of the whole game
+	if(pCell->GetCellPosition().GetCellNum() == 99)
+	{
+		pGrid->SetEndGame(true);
+	}
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

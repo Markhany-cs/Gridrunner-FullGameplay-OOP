@@ -35,7 +35,7 @@ public:
 	void PrintPlayersInfo(string info);
 
 	void DrawCell(const CellPosition& cellpos, int cardNum = -1) const;
-	void DrawPlayer(const CellPosition& cellpos, int playerNum, color playerColor) const;
+	virtual void DrawPlayer(const CellPosition& cellpos, int playerNum, color playerColor) const;
 	void DrawElevator(const CellPosition& elevCell) const;
 	void DrawCardNumber(const CellPosition& cellpos, int cardNum) const;
 	~Output();

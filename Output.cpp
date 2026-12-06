@@ -28,11 +28,11 @@ Output::Output()
 
 	UI.CellColor_NoCard = DARKBG;
 	UI.CellNumFont = 12;
-	UI.CellNumColor = ORANGE;
+	UI.CellNumColor = BLUE;
 
-	UI.CellColor_HasCard = DARKBLUE;
+	UI.CellColor_HasCard = ORANGE;
 	UI.CardNumFont = 24;
-	UI.CardNumColor = YELLOW;
+	UI.CardNumColor = DARKBG;
 
 
 
@@ -84,6 +84,7 @@ void Output::DrawCardNumber(const CellPosition& cellPos, int cardNum) const
 	GetCellStartX(cellPos);
 	GetCellStartY(cellPos);
 
+
 	string cards[noofcards];
 	cards[card1] = "images\\1.jpg";
 	cards[card2] = "images\\2.jpg";
@@ -109,7 +110,7 @@ void Output::DrawCardNumber(const CellPosition& cellPos, int cardNum) const
 			}
 			else
 			{
-				pWind->DrawImage(cards[i], GetCellStartX(cellPos), GetCellStartY(cellPos), UI.CellWidth, UI.CellHeight);
+				DrawCell(cellPos, cardNum);
 				break;
 			}
 		}
@@ -238,7 +239,23 @@ void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
 
 	pWind->DrawInteger(x, y, cellNum);
 	if (cardNum != -1)
-		DrawCardNumber(cellPos, cardNum);
+	{
+		int iX;
+		int iY;
+		if (cardNum < 10)
+		{
+			iX = cellStartX + (UI.CellWidth - w) / 2 - 4;
+			iY = cellStartY + (UI.CellHeight - h) / 2 - 9;
+		}
+		else
+		{
+			iX = cellStartX + (UI.CellWidth - w) / 2 - 9;
+			iY = cellStartY + (UI.CellHeight - h) / 2 - 9;
+		}
+		pWind->SetPen(UI.CardNumColor);
+		pWind->SetFont(UI.CellNumFont + 20, BOLD, BY_NAME, "Consolas");
+		pWind->DrawInteger(iX, iY, cardNum);
+	}
 
 }
 //TODO --> DONE BY MARK
