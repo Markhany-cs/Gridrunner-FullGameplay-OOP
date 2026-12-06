@@ -1,6 +1,5 @@
 #include "CellPosition.h"
 #include "UI_Info.h"
-marokk
 #include "CellPosition.h"
 #include "UI_Info.h"
 
