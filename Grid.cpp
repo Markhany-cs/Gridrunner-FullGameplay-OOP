@@ -58,6 +58,12 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
     }
 }
 
+void Grid::DeleteObjFromCell(const CellPosition& pos)
+{
+    if (pos.IsValidCell())
+        CellList[pos.VCell()][pos.HCell()]->DeleteGameObject();
+}
+
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 {
     player->ClearDrawing(pOut);

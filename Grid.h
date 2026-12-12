@@ -34,6 +34,7 @@ public:
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);
     void RemoveObjectFromCell(const CellPosition & pos);
+    void DeleteObjFromCell(const CellPosition& pos); // Deletes the game object (frees it) in the cell at pos-added LOJY
     void UpdatePlayerCell(Player * player, const CellPosition & newPosition);
 
     // Setters & Getters

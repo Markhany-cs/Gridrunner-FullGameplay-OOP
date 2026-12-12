@@ -11,6 +11,7 @@
 #include "ToPlayModeAction.h"
 #include "ToDesignModeAction.h"
 #include "Action.h"
+#include"DeleteGameObj.h"
 
 ApplicationManager::ApplicationManager()
 {

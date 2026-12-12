@@ -41,6 +41,12 @@ GameObject * Cell::GetGameObject() const
 	return pGameObject;
 }
 
+void Cell::DeleteGameObject()
+{
+	delete pGameObject;
+	pGameObject = NULL;
+}
+
 Elevator * Cell::HasElevator() const
 {
 	return dynamic_cast<Elevator*>(pGameObject);
