@@ -71,7 +71,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             {
                 pOut->PrintMessage("You are going to go down,You can pay 20 pound and still at your location ,Enter Y if you accept :");
                 Input* pIn = pGrid->GetInput();
-                string ans = pIn->GetSrting(pOut);
+                string ans = pIn->GetString(pOut);
                 if (ans == "Y")
                 {
                     pPlayer->SetWallet(pPlayer->GetWallet() - 20);
