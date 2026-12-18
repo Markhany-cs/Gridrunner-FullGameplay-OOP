@@ -12,5 +12,6 @@ public:
     Card(const CellPosition & pos);
     virtual ~Card();
     virtual void ReadCardParameters(Grid * pGrid)=0;
+    virtual void ReadCardParametersEdit(Grid* pGrid)=0;
 
 };

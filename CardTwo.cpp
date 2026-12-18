@@ -3,6 +3,23 @@
 CardTwo::CardTwo(const CellPosition& pos) : Card(pos), walletAmount(0){}
 CardTwo::~CardTwo() {}
 
+void CardTwo::ReadCardParametersEdit(Grid* pGrid)
+{
+    Input* pIn = pGrid->GetInput();
+    Output* pOut = pGrid->GetOutput();
+
+    pOut->PrintMessage("Edit CardTwo: Enter the new amount of coins to Add to landing player:");
+    walletAmount = pIn->GetInteger(pOut);
+
+    while (walletAmount <= 0)
+    {
+        pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
+        walletAmount = pIn->GetInteger(pOut);
+    }
+
+    pOut->ClearStatusBar();
+}
+
 void CardTwo::ReadCardParameters(Grid* pGrid)
 {
     Input* pIn = pGrid->GetInput();
