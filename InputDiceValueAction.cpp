@@ -27,7 +27,7 @@ void InputDiceValueAction::Execute()
 		pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6)");
 
 		int diceNumber;
-		diceNumber=pManager->GetInput()->GetInteger(pManager->pOut);
+		diceNumber=pManager->GetInput()->GetInteger(pManager->GetOutput());
 		// 2- Get the "current" player from pGrid
 		Player* mine;
 		mine = pManager->GetGrid()->GetCurrentPlayer();
