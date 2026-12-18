@@ -9,6 +9,23 @@ CardOne::~CardOne()
 {
 }
 
+void CardOne::ReadCardParametersEdit(Grid* pGrid)
+{
+    Input* pIn = pGrid->GetInput();
+    Output* pOut = pGrid->GetOutput();
+
+    pOut->PrintMessage("Edit CardOne: Enter the new amount of coins to deduct from landing player:");
+    walletAmount = pIn->GetInteger(pOut);
+
+    while (walletAmount <= 0)
+    {
+        pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
+        walletAmount = pIn->GetInteger(pOut);
+    }
+
+    pOut->ClearStatusBar();
+}
+
 void CardOne::ReadCardParameters(Grid * pGrid)
 {
     Input* pIn = pGrid->GetInput();

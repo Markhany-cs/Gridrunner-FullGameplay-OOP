@@ -98,6 +98,14 @@ Player* Grid::GetCurrentPlayer() const
 }
 
 void Grid::SaveAll(ofstream & OutFile, GameObject ObT)
+void Grid::ResetAllPlayers()
+{
+    for (int i = 0; i < MaxPlayerCount; i++)
+        PlayerList[i]->Reset();
+    currPlayerNumber = 0;
+}
+
+void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
     {

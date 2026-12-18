@@ -122,3 +122,10 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(wallet) + ", ";
 	playersInfo += to_string(turnCount) + ")";
 }
+
+void Player::Reset()
+{
+	stepCount = 0;
+	wallet = 100;
+	turnCount = 0;
+}
