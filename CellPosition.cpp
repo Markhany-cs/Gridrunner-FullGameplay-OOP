@@ -9,14 +9,14 @@ CellPosition::CellPosition()
 	hCell = -1;
 }
 
-/*CellPosition::CellPosition(int v, int h)
+CellPosition::CellPosition(int v, int h)
 {
 	vCell = -1;
 	hCell = -1;
 
 	SetVCell(v);
 	SetHCell(h);
-}*/
+}
 
 CellPosition::CellPosition(int cellNum)
 {
