@@ -76,6 +76,10 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new DeleteGameObj(this);
         break;
           
+    case New_game: //added-lojy
+        pAct = new NewGameAction(this);
+        break;
+
     case SAVE_GRID:
         //todo
          break;
