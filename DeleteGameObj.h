@@ -9,6 +9,9 @@ class DeleteGameObj :
     CellPosition cellpos;
 public:
     DeleteGameObj(ApplicationManager* pApp);
+    virtual void ReadActionParameters();
+    virtual void Execute();
+    virtual~DeleteGameObj();
 
 };
 

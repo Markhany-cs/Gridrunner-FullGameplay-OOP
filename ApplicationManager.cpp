@@ -64,16 +64,16 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new AddCardAction(this);
         break;
     case TO_PLAY_MODE:
-        pOut->CreatePlayModeToolBar();
-        pGrid->SetClipboard(NULL);
+        pAct = new ToPlayModeAction(this);
         break;
 
     case TO_DESIGN_MODE:
-        pOut->CreateDesignModeToolBar();
+        pAct = new ToDesignModeAction(this);
         break;
 
     case DELETE_CARD:
-        //todo
+        //todo-DONE LOJY
+        pAct = new DeleteGameObj(this);
         break;
           
     case SAVE_GRID:
