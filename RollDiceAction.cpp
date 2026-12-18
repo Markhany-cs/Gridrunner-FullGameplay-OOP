@@ -36,7 +36,7 @@ void RollDiceAction::Execute()
 		// 3- Move the currentPlayer using function Move of class player
 		
 		mine->Move(pManager->GetGrid(), diceNumber);
-		if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns())
+		if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns()) //so the game will give another turn to him bec no advancecurrenplayer is called
 		{
 			pManager->GetGrid()->GetCurrentPlayer()->SetExtraTurn(false);
 		}
