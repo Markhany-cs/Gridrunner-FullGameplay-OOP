@@ -14,7 +14,7 @@ void CardOne::ReadCardParameters(Grid * pGrid)
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
 
-    pOut->PrintMessage("New CardOne: Enter amount of coins to deduct from landing player...");
+    pOut->PrintMessage("New CardOne: Enter amount of coins to deduct from landing player:");
     walletAmount = pIn->GetInteger(pOut);
 
     while (walletAmount <= 0)
@@ -42,4 +42,8 @@ void CardOne::Save(ofstream & OutFile)
 void CardOne::Load(ifstream & InFile)
 {
     InFile >> walletAmount;
+}
+
+void CardOne::Draw(Output* pOut) const {
+    pOut->DrawCardNumber(position, 1);
 }

@@ -11,6 +11,6 @@ class Card : public GameObject
 public:
     Card(const CellPosition & pos);
     virtual ~Card();
-    virtual void ReadCardParameters(Grid * pGrid);
+    virtual void ReadCardParameters(Grid * pGrid)=0;
 
 };

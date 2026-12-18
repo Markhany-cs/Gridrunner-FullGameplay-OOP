@@ -95,6 +95,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	}
 	else if (pCell->HasCard())
 	{
+		pCell->GetGameObject()->Apply(pGrid,this);
 	//Kerolos should complete this part
 	}
 	//7- Check if the player reached the end cell of the whole game

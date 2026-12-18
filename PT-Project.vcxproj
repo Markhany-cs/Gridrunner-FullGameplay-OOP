@@ -135,8 +135,10 @@
     <ClCompile Include="AddElevatorAction.cpp" />
     <ClCompile Include="ApplicationManager.cpp" />
     <ClCompile Include="Card.cpp" />
+    <ClCompile Include="CardFive.cpp" />
     <ClCompile Include="CardFour.cpp" />
     <ClCompile Include="CardOne.cpp" />
+    <ClCompile Include="CardSix.cpp" />
     <ClCompile Include="CardThree.cpp" />
     <ClCompile Include="CardTwo.cpp" />
     <ClCompile Include="Cell.cpp" />
@@ -178,6 +180,7 @@
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant2.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jutils.c" />
     <ClCompile Include="DeleteGameObj.cpp" />
+    <ClCompile Include="EditCardAction.cpp" />
     <ClCompile Include="Elevator.cpp" />
     <ClCompile Include="ExitAction.cpp" />
     <ClCompile Include="GameObject.cpp" />
@@ -200,8 +203,10 @@
     <ClInclude Include="AddElevatorAction.h" />
     <ClInclude Include="ApplicationManager.h" />
     <ClInclude Include="Card.h" />
+    <ClInclude Include="CardFive.h" />
     <ClInclude Include="CardFour.h" />
     <ClInclude Include="CardOne.h" />
+    <ClInclude Include="CardSix.h" />
     <ClInclude Include="CardThree.h" />
     <ClInclude Include="CardTwo.h" />
     <ClInclude Include="Cell.h" />
@@ -228,6 +233,7 @@
     <ClInclude Include="CMUgraphicsLib\jpeg\jversion.h" />
     <ClInclude Include="DEFS.h" />
     <ClInclude Include="DeleteGameObj.h" />
+    <ClInclude Include="EditCardAction.h" />
     <ClInclude Include="Elevator.h" />
     <ClInclude Include="ExitAction.h" />
     <ClInclude Include="GameObject.h" />

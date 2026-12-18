@@ -217,6 +217,15 @@
     <ClCompile Include="Elevator.cpp">
       <Filter>GameObjects\Elevator</Filter>
     </ClCompile>
+    <ClCompile Include="CardFive.cpp">
+      <Filter>GameObjects\Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="CardSix.cpp">
+      <Filter>GameObjects\Cards</Filter>
+    </ClCompile>
+    <ClCompile Include="EditCardAction.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
     <ClCompile Include="DeleteGameObj.cpp">
       <Filter>Actions</Filter>
     </ClCompile>
@@ -362,6 +371,15 @@
     </ClInclude>
     <ClInclude Include="Elevator.h">
       <Filter>GameObjects\Elevator</Filter>
+    </ClInclude>
+    <ClInclude Include="CardFive.h">
+      <Filter>GameObjects\Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="CardSix.h">
+      <Filter>GameObjects\Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="EditCardAction.h">
+      <Filter>Actions</Filter>
     </ClInclude>
     <ClInclude Include="DeleteGameObj.h">
       <Filter>Actions</Filter>
