@@ -17,6 +17,11 @@ AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 AddCardAction::~AddCardAction()
 {
 }
+void AddCardAction::CancelAction() {
+	Grid* pGrid = pManager->GetGrid();
+	Output* pOut = pGrid->GetOutput();
+	pOut->PrintMessage("You have cancelled the action");
+}
 //Complete the function with all Card validation
 void AddCardAction::getValidCell(CellPosition& pos)
 {

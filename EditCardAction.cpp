@@ -53,3 +53,31 @@ void EditCardAction::getValidCell(CellPosition& pos)
 
 
 }
+void EditCardAction::ReadActionParameters()
+{
+	// Done by Kerolus
+	// 1- Get a Pointer to the Input / Output Interfaces
+	Grid* pGrid = pManager->GetGrid();
+	Output* pOut = pGrid->GetOutput();
+	Input* pIn = pGrid->GetInput();
+	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
+	getValidCell(cardPosition);
+	Card* pCard = pGrid->Getcell(cardPosition)->HasCard();
+	CardOne* one = dynamic_cast<CardOne*>(pCard);
+	CardTwo* two = dynamic_cast<CardTwo*>(pCard);
+	CardFive* five = dynamic_cast<CardFive*>(pCard);
+	CardSix* six = dynamic_cast<CardSix*>(pCard);
+	if (one) {
+		one->ReadCardParametersEdit(pGrid);
+	}
+	if (two) {
+		two->ReadCardParametersEdit(pGrid);
+	}
+	if (five) {
+		five->ReadCardParametersEdit(pGrid);
+	}
+	if (six) {
+		six->ReadCardParametersEdit(pGrid);
+	}
+
+}

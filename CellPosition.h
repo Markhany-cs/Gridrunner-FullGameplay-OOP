@@ -18,7 +18,7 @@
 		// vCell=8: Nodes C1  .. C11
 		// 
 		//new
-		CellPosition(int x, int y);
+		//CellPosition(int x, int y);
 		//
 		//new
 		CellPosition(const CellPosition& other);
