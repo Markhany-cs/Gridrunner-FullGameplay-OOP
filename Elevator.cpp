@@ -19,6 +19,7 @@ void Elevator::Draw(Output* pOut) const
 {
     pOut->DrawElevator(gameObjectCell->GetCellPosition());
 }
+//Done by mark
 void Elevator::AddTargetElevatorCell(Cell* c)
 {
     if (actualNumofConnectedElevators < 4 && c!=NULL)
@@ -43,11 +44,9 @@ void Elevator::formElevatorsGroup()
     
 
 }
-
+///Done by mark
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
-    ///Done by mark
-
     // 1- Print a message "You have reached a Elevator. Click to continue ..." and wait mouse click
     Output* pOut = pGrid->GetOutput();
     pOut->PrintMessage("You have reached a Elevator. Click to continue ...");
@@ -99,13 +98,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             pGrid->UpdatePlayerCell(pPlayer, targetElevatorsCells[elevnum]->GetCellPosition());
         }
 }
-void Elevator::Save(ofstream& OutFile)
-{
-    OutFile << position.GetCellNum() << " " << actualNumofConnectedElevators;
-    for (int i = 0; i < actualNumofConnectedElevators; i++)
-        OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
-    OutFile << endl;
-}
+
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
@@ -115,3 +108,11 @@ Cell** Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;
 }
+void Elevator::Save(ofstream& OutFile)
+{
+    OutFile << position.GetCellNum() << " " << actualNumofConnectedElevators;
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+        OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
+    OutFile << endl;
+}
+//load

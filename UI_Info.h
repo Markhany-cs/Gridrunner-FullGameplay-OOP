@@ -29,6 +29,7 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	ITM_SAVE_GRID,
 	ITM_LOAD_GRID,
 	ITM_CANCEL_ACTION,
+	ITM_Edit_Card,
 	DESIGN_ITM_COUNT	// Number of items in Design Mode
 };
 
