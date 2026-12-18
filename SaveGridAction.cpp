@@ -15,6 +15,11 @@ void SaveGridAction::ReadActionParameters() {
 	Output* pOut = pGrid->GetOutput();
 	pOut->PrintMessage("Enter file name to save the grid: ");
 	fileName = pIn->GetString(pOut);
+	if (fileName.empty())
+	{
+		pOut->PrintMessage("Error: no file name entered.Click to continue...");
+		return;
+	} 
 	pOut->ClearStatusBar();
 	
 }
@@ -24,7 +29,7 @@ void SaveGridAction::Execute() {
 	ofstream Outfile(fileName + ".txt");
 	if (!Outfile.is_open())
 	{
-		pGrid->PrintErrorMessage("Error: No name .Click to continue...");
+		pGrid->PrintErrorMessage("Error: Cannot open the file .Click to continue...");
 		return;
 	}Outfile << pGrid->CountObjects(Elevator_Type) << endl;
 	pGrid->SaveAll(Outfile, Elevator_Type);
