@@ -75,11 +75,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         //todo-DONE LOJY
         pAct = new DeleteGameObj(this);
         break;
-          
-    case New_game: //added-lojy
-        pAct = new NewGameAction(this);
-        break;
-
+         
     case SAVE_GRID:
         //todo
          break;
@@ -96,8 +92,10 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
     case New_game:
-        //todo
+        //todo-DONE LOJY
+        pAct = new NewGameAction(this);
         break;
+        
           
     case  Input_Dice_value:
         //todo

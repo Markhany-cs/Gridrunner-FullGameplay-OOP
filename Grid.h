@@ -60,7 +60,8 @@ public:
     Elevator* GetNextElevator(const CellPosition& position); // Gets a Pointer to the first elevator after the passed "position"
 
     // File Persistence Delegation (No encapsulation breach)
-    void Grid::SaveAll(ofstream& OutFile, GameObject ObT);
+   void SaveAll(ofstream& OutFile, ObjectType ObT);
+   int CountObjects(ObjectType ObT) const;
 
     // ========= User Interface Functions =========
 
