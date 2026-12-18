@@ -157,6 +157,19 @@ int Grid::CountObjects(ObjectType ObT) const
 
 }
 
+void Grid::ClearGrid()
+{
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            CellPosition pos(i, j);
+            RemoveObjectFromCell(pos);
+        }
+    }
+    ResetAllPlayers();
+}
+
 Elevator* Grid::GetNextElevator(const CellPosition & position)
 {
     int startH = position.HCell();
