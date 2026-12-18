@@ -14,7 +14,6 @@ protected:
     Cell* gameObjectCell; 
 
 
-
 public:
 
     GameObject(const CellPosition& pos); // Constructor for initializing data members

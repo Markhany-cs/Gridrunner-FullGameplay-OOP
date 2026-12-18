@@ -37,12 +37,18 @@ void AddCardAction::getValidCell(CellPosition& pos)
 			return;
 		}
 		CellPosition p(x, y);
-		if (p.IsValidCell() == true) {
-			pos = p;
-			valid = true;
+		if (p.IsValidCell() == false) {
+			pOut->PrintMessage("Enter a Valid Cell");
+		}
+		else if (p.GetCellNum() == 1||p.GetCellNum()==99) {
+			pOut->PrintMessage("Can't put a Card in Cells 1 or 99 Choose another Call");
+		}
+		else if(pGrid->HasElevator(p)){
+			pOut->PrintMessage("This Cell Has an Elevator Choose another Cell");
 		}
 		else {
-			pOut->PrintMessage("Enter a Valid Cell");
+			pos = p;
+			valid = true;
 		}
 		
 
@@ -131,7 +137,7 @@ void AddCardAction::Execute()
 		// B- Make the "pCard" reads its card parameters: ReadCardParameters(), It is virtual and depends on the card type
 		pCard->ReadCardParameters(pGrid);
 		// C- Add the card object to the GameObject of its Cell:
-		
+		pGrid->AddObjectToCell(pCard);
 		
 	}
 
