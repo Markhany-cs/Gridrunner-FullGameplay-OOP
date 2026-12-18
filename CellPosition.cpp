@@ -110,7 +110,7 @@ void CellPosition::GetCellStartPixel(int& x, int& y) const
 	y = UI.ToolBarHeight + vCell * UI.CellHeight;
 }
 //new/////////////////////////////////////////////////////////////////////
-CellPosition::CellPosition(int x, int y)
+/*CellPosition::CellPosition(int x, int y)
 {
 
 	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
@@ -122,6 +122,7 @@ CellPosition::CellPosition(int x, int y)
 		SetHCell(h);
 	}
 }
+*/
 //new
 CellPosition::CellPosition(const CellPosition& other)
 {

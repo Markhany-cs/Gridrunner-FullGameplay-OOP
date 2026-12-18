@@ -6,6 +6,7 @@ using namespace std;
 #include "Grid.h"
 #include "CellPosition.h"
 
+
 // Base Class for All Stationary Grid Objects (Elevators and Cards)
 class GameObject
 {
