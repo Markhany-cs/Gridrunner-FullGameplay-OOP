@@ -11,6 +11,9 @@
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
+	cardNumber = 0;
+	cardPosition.SetHCell(0);
+	cardPosition.SetVCell(0);
 	// Initializes the pManager pointer of Action with the passed pointer
 }
 
@@ -42,13 +45,13 @@ void AddCardAction::getValidCell(CellPosition& pos)
 			return;
 		}
 		CellPosition p(x, y);
-		if (p.IsValidCell() == false) {
+		if (!p.IsValidCell()) {
 			pOut->PrintMessage("Enter a Valid Cell");
 		}
 		else if (p.GetCellNum() == 1||p.GetCellNum()==99) {
 			pOut->PrintMessage("Can't put a Card in Cells 1 or 99 Choose another Cell");
 		}
-		else if(pGrid->Getcell(pos)->HasElevator()) {
+		else if(pGrid->Getcell(p)->HasElevator()) {
 			pOut->PrintMessage("This Cell Has an Elevator Choose another Cell");
 		}
 		else {
@@ -76,8 +79,8 @@ void AddCardAction::ReadActionParameters()
 	
 	// 3- Read a correct "cardNumber" parameter and set its data member
 	pOut->PrintMessage("Enter a Card Number from 1 to 6: ");
-	pIn->GetInteger(pOut);
-	while (pIn->GetInteger(pOut)<1 || pIn->GetInteger(pOut)>6) {
+	cardNumber = pIn->GetInteger(pOut);
+	while (cardNumber<1 || cardNumber>6) {
 		pOut->PrintMessage("Enter a Valid Card Number from 1 to 6: ");
 		cardNumber = pIn->GetInteger(pOut);
 	}
