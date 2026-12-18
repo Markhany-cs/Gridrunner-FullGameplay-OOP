@@ -1,0 +1,39 @@
+#include"SaveGridAction.h"
+#include "Grid.h"
+#include"Output.h"
+#include"Input.h"
+#include "Action.h"
+#include"ApplicationManager.h"
+
+
+SaveGridAction::SaveGridAction(ApplicationManager* pApp):Action(pApp)
+{
+}
+void SaveGridAction::ReadActionParameters() {
+	Grid* pGrid = pManager->GetGrid();
+	Input* pIn = pGrid->GetInput();
+	Output* pOut = pGrid->GetOutput();
+	pOut->PrintMessage("Enter file name to save the grid: ");
+	fileName = pIn->GetString(pOut);
+	pOut->ClearStatusBar();
+	
+}
+void SaveGridAction::Execute() {
+	ReadActionParameters();
+	Grid* pGrid = pManager->GetGrid();
+	ofstream Outfile(fileName + ".txt");
+	if (!Outfile.is_open())
+	{
+		pGrid->PrintErrorMessage("Error: No name .Click to continue...");
+		return;
+	}Outfile << pGrid->CountObjects(Elevator_Type) << endl;
+	pGrid->SaveAll(Outfile, Elevator_Type);
+	Outfile << pGrid->CountObjects(Card_Type) << endl;
+	pGrid->SaveAll(Outfile, Card_Type);
+	Outfile.close();
+
+}
+
+SaveGridAction::~SaveGridAction()
+{
+}

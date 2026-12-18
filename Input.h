@@ -17,7 +17,7 @@ public:
 	Input(window* pW);
 
 	void GetPointClicked(int& x, int& y) const;
-	string GetSrting(Output* pO) const;
+	string GetString(Output* pO) const;
 	int GetInteger(Output* pO) const;
 
 	ActionType GetUserAction() const;
