@@ -31,8 +31,6 @@ class Grid
 
 public:
     Grid(Input * pIn, Output * pOut);
-    ~Grid();
-
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);
     void RemoveObjectFromCell(const CellPosition & pos);
@@ -62,7 +60,7 @@ public:
     Elevator* GetNextElevator(const CellPosition& position); // Gets a Pointer to the first elevator after the passed "position"
 
     // File Persistence Delegation (No encapsulation breach)
-    void SaveAll(ofstream & OutFile, ObjectType ObT) ;
+    void Grid::SaveAll(ofstream& OutFile, GameObject ObT);
 
     // ========= User Interface Functions =========
 

@@ -97,7 +97,7 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
-void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
+void Grid::SaveAll(ofstream & OutFile, GameObject ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
     {
