@@ -3,6 +3,7 @@
 #include "ApplicationManager.h"
 #include "Cell.h"
 
+#include "ApplicationManager.h"
 // Base class for all possible actions (actions are icons of the toolbar)
 class Action
 {

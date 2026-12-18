@@ -179,6 +179,7 @@
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant1.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant2.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jutils.c" />
+    <ClCompile Include="DeleteGameObj.cpp" />
     <ClCompile Include="EditCardAction.cpp" />
     <ClCompile Include="Elevator.cpp" />
     <ClCompile Include="ExitAction.cpp" />
@@ -231,6 +232,7 @@
     <ClInclude Include="CMUgraphicsLib\jpeg\jpeglib.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jversion.h" />
     <ClInclude Include="DEFS.h" />
+    <ClInclude Include="DeleteGameObj.h" />
     <ClInclude Include="EditCardAction.h" />
     <ClInclude Include="Elevator.h" />
     <ClInclude Include="ExitAction.h" />

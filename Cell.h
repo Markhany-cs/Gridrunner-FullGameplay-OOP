@@ -30,7 +30,7 @@ public:
 	bool SetGameObject(GameObject * pGObj);	// A setter for pGameObject of the cell
 	                                        // It does NOT add the object and returns false if the cell already contains one
 	GameObject * GetGameObject() const;     // A getter for pGameObject of the cell
-		
+	void DeleteGameObject();// Deletes the game object (frees it) in the cell - added LOJY
 	Elevator * HasElevator() const;	// Checks if pGameObject is an Elevator. Returns pointer if Elevator, or NULL if not
 	Card * HasCard() const;	        // Checks if pGameObject is a Card. Returns pointer if Card, or NULL if not
 	Card* Cell::HasCard3() const;
