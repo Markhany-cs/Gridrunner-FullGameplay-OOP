@@ -104,7 +104,7 @@ void Grid::ResetAllPlayers()
     currPlayerNumber = 0;
 }
 
-void Grid::SaveAll(ofstream & OutFile, GameObject ObT)
+void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
     {
