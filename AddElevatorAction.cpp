@@ -48,22 +48,25 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         //Validation of target the same start cell
         if (isTargetCellElevator)
         {
-            // Target Validation: Cannot target itself
+   
             
+        }
+        //Check if it contains another GameObject
+        while (pGrid->HasElevator(pos) || pGrid->HasCard(pos))
+        {
+            pOut->PrintMessage("this cell contain another GameObject, please select a valid cell : ");
+        }
+        while (pos.GetCellNum() < 12 || pos.GetCellNum() > 88)
+        {
+            pOut->PrintMessage("You can't put elevator here, please select a valid cell from cell no 12 to 88: ");
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
-       
-
-        // Validate Cell Restriction Rule: : Cell cannot be Start Cell (1) or End Cell (99)
-       
-
-        //Check if it contains another GameObject
-       
+      
         valid = true;
     }
 }
-//TODO complete the function
+//Done by mark
 void AddElevatorAction::ReadActionParameters()
 
 {    // Get pointers to Input / Output interfaces from Grid
@@ -80,12 +83,15 @@ void AddElevatorAction::ReadActionParameters()
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
     int numTargets = 0;
+    numTargets= pIn->GetInteger(pOut);
+    while (numTargets < 1 || numTargets>4)
+    {
+        pOut->PrintMessage("Please Enter vaid number from 1 to 4 :");
+        numTargets = pIn->GetInteger(pOut);
+    }
     bool valid = false;
     while (!valid)
     {
-
-        
-
         actualNumberOftargetPositions = numTargets;
         valid = true;
     }
