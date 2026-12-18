@@ -5,6 +5,8 @@
 #include "Elevator.h"
 #include "Card.h"
 #include "Player.h"
+#include "CardThree.h"
+#include "CardFour.h"
 
 Cell::Cell(const CellPosition & pos) : position(pos)
 {
@@ -49,6 +51,14 @@ Elevator * Cell::HasElevator() const
 Card * Cell::HasCard() const
 {
 	return dynamic_cast<Card *>(pGameObject);
+}
+Card* Cell::HasCard3() const
+{
+	return dynamic_cast<CardThree*>(pGameObject);
+}
+Card* Cell::HasCard4() const
+{
+	return dynamic_cast<CardFour*>(pGameObject);
 }
 
 

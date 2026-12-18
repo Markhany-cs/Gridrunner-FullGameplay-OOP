@@ -33,7 +33,8 @@ public:
 		
 	Elevator * HasElevator() const;	// Checks if pGameObject is an Elevator. Returns pointer if Elevator, or NULL if not
 	Card * HasCard() const;	        // Checks if pGameObject is a Card. Returns pointer if Card, or NULL if not
-	
+	Card* Cell::HasCard3() const;
+	Card* Cell::HasCard4() const;
 	// ======= Drawing Functions ======= 
 
 	void DrawCellOrCard(Output* pOut) const;	// Draws the Cell either with Card or empty (no cards/elevators overlap)
