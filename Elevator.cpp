@@ -123,3 +123,7 @@ void Elevator::Save(ofstream& OutFile)
     OutFile << endl;
 }
 //load
+void Elevator::Load(ifstream& InFile)
+{
+    return;
+}
