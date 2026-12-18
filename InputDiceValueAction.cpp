@@ -7,6 +7,7 @@
 
 InputDiceValueAction::InputDiceValueAction(ApplicationManager* pApp):Action(pApp)
 {
+	diceValue = 0;
 }
 
 void InputDiceValueAction::ReadActionParameters()
@@ -28,7 +29,7 @@ void InputDiceValueAction::Execute()
 
 		int diceNumber;
 		diceNumber=pManager->GetInput()->GetInteger(pManager->GetOutput());
-		while (diceNumber < 1 || diceNumber>6)
+		while (diceNumber < 1 || diceNumber>6 )
 		{
 			pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6 only");
 			diceNumber = pManager->GetInput()->GetInteger(pManager->GetOutput());
@@ -40,9 +41,10 @@ void InputDiceValueAction::Execute()
 		mine->Move(pManager->GetGrid(), diceNumber);
 		// 4- Advance the current player number of pGrid
 		pManager->GetGrid()->AdvanceCurrentPlayer();
+
 	}
 }
 InputDiceValueAction:: ~InputDiceValueAction()
 {
-
+	pManager->GetOutput()->PrintMessage("Next player turn...");
 }

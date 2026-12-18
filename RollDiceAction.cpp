@@ -29,6 +29,7 @@ void RollDiceAction::Execute()
 		// 1- Generate a random number from 1 to 6 --> This step is done for you
 		srand((int)time(NULL)); // time is for different seed each run
 		int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
+		pManager->GetOutput()->PrintMessage("you got " + std::to_string(diceNumber));
 		// 2- Get the "current" player from pGrid
 		Player* mine;
 		mine=pManager->GetGrid()->GetCurrentPlayer();
