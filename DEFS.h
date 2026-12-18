@@ -17,6 +17,7 @@ enum ActionType // Supported user actions
 	SAVE_GRID,
 	LOAD_GRID,
 	CANCEL_ACTION,
+	Edit_Card,
 
 	// [2] Actions of Play Mode
 	EXIT_playmode,

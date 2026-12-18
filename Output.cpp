@@ -162,6 +162,7 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Save_grid.jpg";
 	MenuItemImages[ITM_LOAD_GRID] = "images\\Load.jpg";
 	MenuItemImages[ITM_CANCEL_ACTION] = "images\\cancel_action.jpg";
+	MenuItemImages[Edit_Card] = "images\\Edit_Card.jpg";
 
 	for (int i = 0; i < DESIGN_ITM_COUNT; i++)
 	{

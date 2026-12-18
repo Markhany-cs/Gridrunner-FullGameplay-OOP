@@ -38,7 +38,7 @@ string Input::GetString(Output* pO) const
 
 int Input::GetInteger(Output* pO) const
 {
-	string str = GetSrting(pO);
+	string str = GetString(pO);
 	if (str.empty())
 		return 0;
 
