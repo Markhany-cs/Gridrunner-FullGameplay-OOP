@@ -46,7 +46,7 @@ void AddCardAction::getValidCell(CellPosition& pos)
 			pOut->PrintMessage("Enter a Valid Cell");
 		}
 		else if (p.GetCellNum() == 1||p.GetCellNum()==99) {
-			pOut->PrintMessage("Can't put a Card in Cells 1 or 99 Choose another Call");
+			pOut->PrintMessage("Can't put a Card in Cells 1 or 99 Choose another Cell");
 		}
 		else if(pGrid->HasElevator(p)){
 			pOut->PrintMessage("This Cell Has an Elevator Choose another Cell");
@@ -93,7 +93,6 @@ void AddCardAction::Execute()
 
 
 	// == Here are some guideline steps (numbered below) to implement this function ==
-
 	// 1- The first line of any Action Execution is to read its parameter first
 	ReadActionParameters();
 	// 2- Switch case on cardNumber data member and create the appropriate card object type
