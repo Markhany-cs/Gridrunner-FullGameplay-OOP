@@ -13,7 +13,7 @@ protected:
 
 public:
 
-	Action(ApplicationManager *pApp);  // Constructor
+	Action(ApplicationManager *pApp=NULL);  // Constructor
 
 	// ============ Virtual Functions ============
 

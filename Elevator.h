@@ -16,7 +16,7 @@ public:
 
     void AddTargetElevatorCell(Cell* c);
 
-    const Cell** getTargetElevatorsCells() const;
+    Cell** getTargetElevatorsCells() const;
     int getActualNumofConnectedElevators() const;
 
 
