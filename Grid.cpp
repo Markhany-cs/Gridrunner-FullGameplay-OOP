@@ -40,11 +40,17 @@ Grid::~Grid()
         delete PlayerList[i];
     }
 }
+Cell* Grid::Getcell(const CellPosition& p) {
+    Cell* c;
+    c = CellList[p.VCell()][p.HCell()];
+    return c;
+}
 
 Cell* Grid::AddObjectToCell(GameObject * pNewObject)
 {
   
-    CellPosition pos = pNewObject->GetPosition();
+    CellPosition pos;
+    pos = pNewObject->GetPosition();
     CellList[pos.VCell()][pos.HCell()]->SetGameObject(pNewObject);
     pNewObject->SetCell(CellList[pos.VCell()][pos.HCell()]);
     return CellList[pos.VCell()][pos.HCell()];

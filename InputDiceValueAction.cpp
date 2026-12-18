@@ -1,0 +1,43 @@
+#include "InputDiceValueAction.h"
+#include "Grid.h"
+#include "Player.h"
+#include "Input.h"
+#include "Output.h"
+
+
+InputDiceValueAction::InputDiceValueAction(ApplicationManager* pApp):Action(pApp)
+{
+}
+
+void InputDiceValueAction::ReadActionParameters()
+{
+
+}
+void InputDiceValueAction::Execute()
+{
+	if (pManager->GetGrid()->GetEndGame())
+	{
+
+	}
+
+	// -- If not ended, do the following --:
+	else
+	{
+		// 1- Generate a random number from 1 to 6 --> This step is done for you
+		pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6)");
+
+		int diceNumber;
+		diceNumber=pManager->GetInput()->GetInteger(pManager->pOut);
+		// 2- Get the "current" player from pGrid
+		Player* mine;
+		mine = pManager->GetGrid()->GetCurrentPlayer();
+		// 3- Move the currentPlayer using function Move of class player
+		mine->Move(pManager->GetGrid(), diceNumber);
+		// 4- Advance the current player number of pGrid
+		pManager->GetGrid()->AdvanceCurrentPlayer();
+	}
+}
+InputDiceValueAction:: ~InputDiceValueAction()
+{
+
+}

@@ -8,6 +8,8 @@ using namespace std;
 #include "Input.h"
 #include "Output.h"
 #include "CellPosition.h"
+#include "Cell.h"
+#include "Card.h"
 
 class Cell;
 class GameObject;
@@ -48,6 +50,7 @@ public:
     bool GetEndGame() const;
 
     ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
+    Cell* Getcell(const CellPosition& p);
 
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
