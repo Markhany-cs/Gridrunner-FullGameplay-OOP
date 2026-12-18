@@ -62,7 +62,7 @@ public:
     // File Persistence Delegation (No encapsulation breach)
    void SaveAll(ofstream& OutFile, ObjectType ObT);
    int CountObjects(ObjectType ObT) const;
-
+   void ClearGrid();
     // ========= User Interface Functions =========
 
     void UpdateInterface() const;		// It Updates the Grid according to the last state of the game

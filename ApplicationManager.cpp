@@ -53,7 +53,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 {
     Action* pAct = NULL;
 
-    //TODO: Add a case for EACH Action type in the Design mode or Play mode, Do not add the "Cancel" action
+    //Done by all
     switch (ActType)
     {
     case ADD_ELEVATOR:
@@ -72,7 +72,6 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
     case DELETE_CARD:
-        //todo-DONE LOJY
         pAct = new DeleteGameObj(this);
         break;
          
@@ -88,17 +87,16 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
    
     case  ROLL_DICE:
-        //todo
+        pAct = new RollDiceAction(this);
         break;
 
     case New_game:
-        //todo-DONE LOJY
         pAct = new NewGameAction(this);
         break;
         
           
     case  Input_Dice_value:
-        //todo
+        pAct = new InputDiceValueAction(this);
         break;
 
     case EXIT:

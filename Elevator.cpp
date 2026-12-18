@@ -1,6 +1,7 @@
 #include "Elevator.h"
 #include "Player.h"
 #include <cstdlib>
+#include "Cell.h" 
 #include <time.h>
 #include<string>
 Elevator::Elevator(const CellPosition& elevatorPos):GameObject(elevatorPos)
@@ -13,6 +14,7 @@ Elevator::Elevator(const CellPosition& elevatorPos):GameObject(elevatorPos)
 
 Elevator::~Elevator()
 {
+    delete[] targetElevatorsCells;
 }
 
 void Elevator::Draw(Output* pOut) const
@@ -22,28 +24,33 @@ void Elevator::Draw(Output* pOut) const
 //Done by mark
 void Elevator::AddTargetElevatorCell(Cell* c)
 {
-    if (actualNumofConnectedElevators < 4 && c!=NULL)
-    {
-        targetElevatorsCells[actualNumofConnectedElevators - 1] = c;
-        actualNumofConnectedElevators++;
-    }
-    else
-    {
+    if (c == NULL || c == gameObjectCell || actualNumofConnectedElevators >= 4)  //ya3ni lw 3ayz azwd elevator wana khalas already 3nde el max el hwa 4 aw an ana msh ha add my own cell
         return;
+    for (int i = 0; i < actualNumofConnectedElevators; i++)  //ya3ni lw aslun el ha3mlo add dh wa7ed mtkrr aw 3mltlo add abl keda
+    {
+        if (targetElevatorsCells[i] == c)
+            return;
     }
+    targetElevatorsCells[actualNumofConnectedElevators] = c; 
+    actualNumofConnectedElevators++;
 }
 
 //TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
 void Elevator::formElevatorsGroup()
 {
-    int j = 0;
-    groupNo++;
-   
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        Elevator* m = targetElevatorsCells[i]->HasElevator();
+        m->AddTargetElevatorCell(gameObjectCell);
+        for (int j = 0; j < actualNumofConnectedElevators; j++)
+        {
+            if (j != i)
+                m->AddTargetElevatorCell(targetElevatorsCells[j]);
+        }
 
-        
-    
-
+    }
 }
+
 ///Done by mark
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
@@ -71,7 +78,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             {
                 pOut->PrintMessage("You are going to go down,You can pay 20 pound and still at your location ,Enter Y if you accept :");
                 Input* pIn = pGrid->GetInput();
-                string ans = pIn->GetSrting(pOut);
+                string ans = pIn->GetString(pOut);
                 if (ans == "Y")
                 {
                     pPlayer->SetWallet(pPlayer->GetWallet() - 20);

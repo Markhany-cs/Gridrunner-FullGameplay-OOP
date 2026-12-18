@@ -54,8 +54,7 @@ void Player::ClearDrawing(Output* pOut) const
 {
 	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
 	pOut->DrawPlayer(pCell->GetCellPosition(), 0, cellColor);
-	
-	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+
 	//Done by Mark
 
 }
@@ -76,6 +75,12 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		justRolledDiceNum = diceNumber;
 		wallet += (10*justRolledDiceNum);
 		turnCount = 0;
+		return;
+	}
+	if (pGrid->GetCurrentPlayer()->GetWallet() == 0)
+	{
+		Output* pOut = pGrid->GetOutput();
+		pOut->PrintMessage("You cant move this turn because you have no money ...");
 		return;
 	}
 	else
@@ -129,3 +134,4 @@ void Player::Reset()
 	wallet = 100;
 	turnCount = 0;
 }
+	

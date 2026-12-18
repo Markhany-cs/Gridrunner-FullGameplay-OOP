@@ -17,7 +17,7 @@ void InputDiceValueAction::Execute()
 {
 	if (pManager->GetGrid()->GetEndGame())
 	{
-
+		pManager->GetGrid()->PrintErrorMessage("Game is over! You can't input a dice value. Start a new game. Click to continue ...");
 	}
 
 	// -- If not ended, do the following --:
