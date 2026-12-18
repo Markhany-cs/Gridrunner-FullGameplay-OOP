@@ -75,6 +75,7 @@ ActionType Input::GetUserAction() const
 			case ITM_SAVE_GRID:  return SAVE_GRID;
 			case ITM_LOAD_GRID: return LOAD_GRID;
 			case ITM_CANCEL_ACTION: return CANCEL_ACTION;
+			case ITM_Edit_Card: return Edit_Card;
 			default: return EMPTY;
 			}
 		}

@@ -7,7 +7,7 @@
 #include"CellPosition.h"
 
 
-LoadGridAction::LoadGridAction(ApplicationManager* pApp)
+LoadGridAction::LoadGridAction(ApplicationManager* pApp):Action(pApp)
 {
 }
 void LoadGridAction::ReadActionParameters() {

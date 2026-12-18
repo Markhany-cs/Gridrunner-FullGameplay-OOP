@@ -44,11 +44,6 @@ void EditCardAction::getValidCell(CellPosition& pos)
 			pos = p;
 			valid = true;
 		}
-
-
-
-
-
 	}
 
 

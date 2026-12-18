@@ -1,9 +1,7 @@
 #include "GameObject.h"
 
-GameObject::GameObject(const CellPosition& pos)
-{
-    position = pos;
-}
+GameObject::GameObject(const CellPosition& pos) : position(pos), gameObjectCell(NULL) {}
+
 
 Cell* GameObject::GetCell() const
 {
