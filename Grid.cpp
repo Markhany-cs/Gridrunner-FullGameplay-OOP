@@ -102,6 +102,10 @@ void Grid::ResetAllPlayers()
     for (int i = 0; i < MaxPlayerCount; i++)
 
     {
+        PlayerList[i]->ClearDrawing(pOut);
+        PlayerList[i]->SetCell(CellList[NumVerticalCells - 1][0]);
+        PlayerList[i]->Draw(pOut);
+
         PlayerList[i]->Reset();
     }
     currPlayerNumber = 0;

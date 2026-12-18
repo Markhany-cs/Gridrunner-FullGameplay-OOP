@@ -34,9 +34,16 @@ void RollDiceAction::Execute()
 		Player* mine;
 		mine=pManager->GetGrid()->GetCurrentPlayer();
 		// 3- Move the currentPlayer using function Move of class player
+		
 		mine->Move(pManager->GetGrid(), diceNumber);
-		// 4- Advance the current player number of pGrid
-		pManager->GetGrid()->AdvanceCurrentPlayer();
+		if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns())
+		{
+			pManager->GetGrid()->GetCurrentPlayer()->SetExtraTurn(false);
+		}
+		else {
+			// 4- Advance the current player number of pGrid
+			pManager->GetGrid()->AdvanceCurrentPlayer();
+		}
 	}
 }
 
