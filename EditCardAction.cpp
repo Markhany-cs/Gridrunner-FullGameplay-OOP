@@ -53,6 +53,11 @@ void EditCardAction::getValidCell(CellPosition& pos)
 
 
 }
+void EditCardAction::CancelAction() {
+	Grid* pGrid = pManager->GetGrid();
+	Output* pOut = pGrid->GetOutput();
+	pOut->PrintMessage("You have cancelled the action");
+}
 void EditCardAction::ReadActionParameters()
 {
 	// Done by Kerolus

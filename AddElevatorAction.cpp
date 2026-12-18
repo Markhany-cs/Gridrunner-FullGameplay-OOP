@@ -15,6 +15,11 @@ AddElevatorAction::~AddElevatorAction()
 {
 }
 
+void AddElevatorAction::CancelAction() {
+    Grid* pGrid = pManager->GetGrid();
+    Output* pOut = pGrid->GetOutput();
+    pOut->PrintMessage("You have cancelled the action");
+}
 //Done by mark
 void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
