@@ -2,7 +2,7 @@
 #include"Grid.h"
 #include"Output.h"
 
-NewGameAction::NewGameAction(ApplicationManager* App)
+NewGameAction::NewGameAction(ApplicationManager* App):Action(App)
 {
 }
 void NewGameAction::ReadActionParameters() {

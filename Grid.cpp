@@ -100,8 +100,12 @@ Player* Grid::GetCurrentPlayer() const
 void Grid::ResetAllPlayers()
 {
     for (int i = 0; i < MaxPlayerCount; i++)
+
+    {
         PlayerList[i]->Reset();
+    }
     currPlayerNumber = 0;
+    endGame = false;
 }
 
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
@@ -163,8 +167,8 @@ void Grid::ClearGrid()
     {
         for (int j = 0; j < NumHorizontalCells; j++)
         {
-            CellPosition pos(i, j);
-            RemoveObjectFromCell(pos);
+            CellList[i][j]->DeleteGameObject();
+            ResetAllPlayers();
         }
     }
     ResetAllPlayers();
