@@ -77,7 +77,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
          
     case SAVE_GRID:
-        //todo
+        pAct = new SaveGridAction(this);
          break;
     case LOAD_GRID:
         //todo

@@ -106,10 +106,9 @@ void Grid::ResetAllPlayers()
 
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
-    for (int i = NumVerticalCells - 1; i >= 0; i--)
+     for (int i = NumVerticalCells - 1; i >= 0; i--)
     {
         for (int j = 0; j < NumHorizontalCells; j++)
-        {
             switch (ObT)
             {
             case Elevator_Type:
@@ -135,6 +134,27 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
             }
         }
     }
+
+
+int Grid::CountObjects(ObjectType ObT) const
+{
+    int count = 0;
+    GameObject* pObj = NULL;
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            if (ObT == Elevator_Type)
+                pObj = CellList[i][j]->HasElevator();
+            else
+                pObj = CellList[i][j]->HasCard();
+
+            if (pObj != NULL)
+                count++;
+        }
+    }
+    return count;
+
 }
 
 Elevator* Grid::GetNextElevator(const CellPosition & position)
