@@ -74,16 +74,28 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	if (turnCount == 4)
 	{
 		justRolledDiceNum = diceNumber;
-		wallet += justRolledDiceNum;
+		wallet += (10*justRolledDiceNum);
 		turnCount = 0;
 		return;
 	}
 	else
 	{
 		justRolledDiceNum = diceNumber;
-		pCell->GetCellPosition().AddCellNum(justRolledDiceNum);
-		stepCount = stepCount + justRolledDiceNum;
-
+		CellPosition newPos;
+		newPos = CellPosition::GetCellPositionFromNum(pCell->GetCellPosition().GetCellNum() + justRolledDiceNum);
+		CellPosition last;
+		last = CellPosition::GetCellPositionFromNum(99);
+		int cellnum = pCell->GetCellPosition().GetCellNum() + justRolledDiceNum;
+		if (cellnum > 99)
+		{
+			stepCount = stepCount + (99 - pCell->GetCellPosition().GetCellNum());
+			pGrid->UpdatePlayerCell(this, last);
+		}
+		else
+		{
+			stepCount = stepCount + justRolledDiceNum;
+			pGrid->UpdatePlayerCell(this, newPos);
+		}
 	}
 	//3-Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos"
 	pGrid->UpdatePlayerCell(this, pCell->GetCellPosition());
@@ -91,12 +103,11 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	// 6- Apply() the game object of the reached cell
 	if (pCell->HasElevator())
 	{
-	
+		pCell->GetGameObject()->Apply(pGrid, this);
 	}
 	else if (pCell->HasCard())
 	{
 		pCell->GetGameObject()->Apply(pGrid,this);
-	//Kerolos should complete this part
 	}
 	//7- Check if the player reached the end cell of the whole game
 	if(pCell->GetCellPosition().GetCellNum() == 99)
