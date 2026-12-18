@@ -127,11 +127,13 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		{
 			stepCount = stepCount + (99 - pCell->GetCellPosition().GetCellNum());
 			pGrid->UpdatePlayerCell(this, last);
+			pGrid->UpdateInterface();
 		}
 		else
 		{
 			stepCount = stepCount + justRolledDiceNum;
 			pGrid->UpdatePlayerCell(this, newPos);
+			pGrid->UpdateInterface();
 		}
 	}
 	//3-Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos"

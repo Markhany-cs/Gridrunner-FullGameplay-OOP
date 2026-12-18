@@ -24,10 +24,15 @@ void InputDiceValueAction::Execute()
 	else
 	{
 		// 1- Generate a random number from 1 to 6 --> This step is done for you
-		pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6)");
+		pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6");
 
 		int diceNumber;
 		diceNumber=pManager->GetInput()->GetInteger(pManager->GetOutput());
+		while (diceNumber < 1 || diceNumber>6)
+		{
+			pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6 only");
+			diceNumber = pManager->GetInput()->GetInteger(pManager->GetOutput());
+		}
 		// 2- Get the "current" player from pGrid
 		Player* mine;
 		mine = pManager->GetGrid()->GetCurrentPlayer();
