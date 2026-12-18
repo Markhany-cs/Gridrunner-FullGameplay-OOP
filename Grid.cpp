@@ -97,7 +97,6 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
-void Grid::SaveAll(ofstream & OutFile, GameObject ObT)
 void Grid::ResetAllPlayers()
 {
     for (int i = 0; i < MaxPlayerCount; i++)
@@ -113,14 +112,14 @@ void Grid::SaveAll(ofstream & OutFile, GameObject ObT)
         {
             switch (ObT)
             {
-            case ELEVATOR:
+            case Elevator_Type:
                 Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
-            case CARD:
+            case Card_Type:
                 Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {

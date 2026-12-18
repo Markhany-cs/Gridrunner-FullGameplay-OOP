@@ -30,5 +30,10 @@ enum ActionType // Supported user actions
 	GRID_AREA,		// Mainframe Grid Click Area
 	STATUS 			// Status Bar Click Area
 };
+enum ObjectType
+{
+	Elevator_Type,
+    Card_Type
+};
 
 #endif

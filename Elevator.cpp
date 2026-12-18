@@ -97,6 +97,13 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             pGrid->UpdatePlayerCell(pPlayer, targetElevatorsCells[elevnum]->GetCellPosition());
         }
 }
+void Elevator::Save(ofstream& OutFile)
+{
+    OutFile << position.GetCellNum() << " " << actualNumofConnectedElevators;
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+        OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
+    OutFile << endl;
+}
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
