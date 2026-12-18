@@ -92,13 +92,6 @@ void Output::DrawCardNumber(const CellPosition& cellPos, int cardNum) const
 	cards[card4] = "images\\4.jpg";
 	cards[card5] = "images\\5.jpg";
 	cards[card6] = "images\\6.jpg";
-	cards[card7] = "images\\7.jpg";
-	cards[card8] = "images\\8.jpg";
-	cards[card9] = "images\\9.jpg";
-	cards[card10] = "images\\10.jpg";
-	cards[card11] = "images\\11.jpg";
-	cards[card12] = "images\\12.jpg";
-	cards[card13] = "images\\13.jpg";
 	for (int i = 1;i < noofcards;i++)
 	{
 		if (cardNum == i)
