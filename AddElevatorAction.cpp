@@ -46,11 +46,11 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         }
 
         //Validation of target the same start cell
-        if (isTargetCellElevator)
-        {
+       //if (isTargetCellElevator)
+       // {
    
             
-        }
+      //  }
         //Check if it contains another GameObject
         while (pGrid->HasElevator(pos) || pGrid->HasCard(pos))
         {

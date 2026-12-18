@@ -36,7 +36,9 @@ void Elevator::AddTargetElevatorCell(Cell* c)
 void Elevator::formElevatorsGroup()
 {
     int j = 0;
-    if()
+    groupNo++;
+   
+
         
     
 
@@ -61,7 +63,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 
 
     //  --> Apply Downward Bypass Fee Rule (20 coins) if the player has coins >= 20, if he refuses
-    int targetelevnum = targetElevatorsCells[elevnum]->GetCellPosition().GetCellNumFromPosition((targetElevatorsCells[elevnum]->GetCellPosition());
+    int targetelevnum = targetElevatorsCells[elevnum]->GetCellPosition().GetCellNumFromPosition((targetElevatorsCells[elevnum]->GetCellPosition()));
         int sourceelevnum = pPlayer->GetCell()->GetCellPosition().GetCellNumFromPosition(pPlayer->GetCell()->GetCellPosition());
         if (targetelevnum < sourceelevnum)// means if the target is under the source
         {
@@ -109,16 +111,7 @@ int Elevator::getActualNumofConnectedElevators() const
     return actualNumofConnectedElevators;
 }
 
-const Cell** Elevator::getTargetElevatorsCells() const
+Cell** Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;
-}
-
-
-void Elevator::Save(ofstream& OutFile)
-{
-    OutFile << position.GetCellNum() << " " << actualNumofConnectedElevators;
-    for (int i = 0; i < actualNumofConnectedElevators; i++)
-        OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
-    OutFile << endl;
 }

@@ -113,19 +113,23 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
             switch (ObT)
             {
             case Elevator_Type:
+            {
                 Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
+            }
             case Card_Type:
+            {
                 Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
+            }
             default:
                 break;
             }
