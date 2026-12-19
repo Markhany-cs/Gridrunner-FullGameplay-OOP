@@ -38,6 +38,7 @@ enum PLAY_MODE_ITEMS // Items of Play Mode
 	ITM_ROLL_DICE,		// Roll Execution Dice
 	ITM_New_game,
 	ITM_Input_Dice_value,
+	ITM_Poison,
 	PLAY_ITM_COUNT		// Number of items in Play Mode
 };
 //Added by mark
