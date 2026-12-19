@@ -120,10 +120,6 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
-void Grid::PoisonPlayer(int victimnum, Player* attacker)
-{
-    PlayerList[victimnum]->ApplyPoison(attacker);
-}
 
 void Grid::ResetAllPlayers()
 {
