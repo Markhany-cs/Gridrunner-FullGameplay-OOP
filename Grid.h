@@ -9,7 +9,7 @@ using namespace std;
 #include "Output.h"
 #include "CellPosition.h"
 #include "Cell.h"
-#include "Card.h"
+
 
 class Cell;
 class GameObject;
@@ -55,8 +55,10 @@ public:
     void ResetAllPlayers();
 
     // Search Operations
-    Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not
-    Card* HasCard(const CellPosition& pos) const;           // Checks if CellPosition has a Card. Returns pointer if Card, or NULL if not
+    /*Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not
+    Card* HasCard(const CellPosition& pos) const;           // Checks if CellPosition has a Card. Returns pointer if Card, or NULL if not */
+
+
     Elevator* GetNextElevator(const CellPosition& position); // Gets a Pointer to the first elevator after the passed "position"
     void ConnectAllElevators();
     // File Persistence Delegation (No encapsulation breach)
@@ -73,5 +75,6 @@ public:
 
     void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
                                         // We added this function once here because it is used many times by other classes
+    void CheckEndGame();
     ~Grid(); // A destructor for any needed deallcations
 };

@@ -48,7 +48,7 @@ void AddCardAction::getValidCell(CellPosition& pos)
 		else if (p.GetCellNum() == 1||p.GetCellNum()==99) {
 			pOut->PrintMessage("Can't put a Card in Cells 1 or 99 Choose another Call");
 		}
-		else if(pGrid->HasElevator(p)){
+		else if(pGrid->Getcell(pos)->HasElevator()) {
 			pOut->PrintMessage("This Cell Has an Elevator Choose another Cell");
 		}
 		else {

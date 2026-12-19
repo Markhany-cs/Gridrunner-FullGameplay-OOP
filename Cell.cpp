@@ -58,6 +58,10 @@ Card * Cell::HasCard() const
 {
 	return dynamic_cast<Card *>(pGameObject);
 }
+Cell::~Cell()
+{
+	delete pGameObject;
+}
 Card* Cell::HasCard3() const
 {
 	return dynamic_cast<CardThree*>(pGameObject);

@@ -7,6 +7,7 @@
 
 InputDiceValueAction::InputDiceValueAction(ApplicationManager* pApp):Action(pApp)
 {
+	diceValue = 0;
 }
 
 void InputDiceValueAction::ReadActionParameters()
@@ -24,20 +25,53 @@ void InputDiceValueAction::Execute()
 	else
 	{
 		// 1- Generate a random number from 1 to 6 --> This step is done for you
-		pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6)");
+		pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6");
 
 		int diceNumber;
-		diceNumber=pManager->GetInput()->GetInteger(pManager->GetOutput());
+		diceNumber = pManager->GetInput()->GetInteger(pManager->GetOutput());
+		while (diceNumber < 1 || diceNumber>6)
+		{
+			pManager->GetOutput()->PrintMessage("Please select a number from 1 to 6 only");
+			diceNumber = pManager->GetInput()->GetInteger(pManager->GetOutput());
+		}
+
 		// 2- Get the "current" player from pGrid
 		Player* mine;
 		mine = pManager->GetGrid()->GetCurrentPlayer();
-		// 3- Move the currentPlayer using function Move of class player
-		mine->Move(pManager->GetGrid(), diceNumber);
-		// 4- Advance the current player number of pGrid
-		pManager->GetGrid()->AdvanceCurrentPlayer();
+		if (mine->GetWallet() > 5*diceNumber)
+		{
+			// 3- Move the currentPlayer using function Move of class player
+			mine->Move(pManager->GetGrid(), diceNumber);
+			mine->SetWallet(mine->GetWallet() - 5 * diceNumber);
+			// 4- Advance the current player number of pGrid
+			if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns()) //so the game will give another turn to him bec no advancecurrenplayer is called
+			{
+				pManager->GetGrid()->GetCurrentPlayer()->SetExtraTurn(false);
+			}
+			else {
+				// 4- Advance the current player number of pGrid
+				pManager->GetGrid()->AdvanceCurrentPlayer();
+			}
+		}
+		else
+		{
+			pManager->GetGrid()->PrintErrorMessage("You dont have enough money to preform the action , click to continue...");
+			pManager->ExecuteAction(ROLL_DICE);
+			if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns()) //so the game will give another turn to him bec no advancecurrenplayer is called
+			{
+				pManager->GetGrid()->GetCurrentPlayer()->SetExtraTurn(false);
+			}
+			else {
+				// 4- Advance the current player number of pGrid
+				pManager->GetGrid()->AdvanceCurrentPlayer();
+			}
+        
+		}
+		pManager->GetGrid()->CheckEndGame();
+
 	}
 }
 InputDiceValueAction:: ~InputDiceValueAction()
 {
-
+	pManager->GetOutput()->PrintMessage("Next player turn...");
 }

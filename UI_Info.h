@@ -22,9 +22,6 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	ITM_SWITCH_TO_PLAY_MODE,
 	ITM_ADD_ELEVATOR,
 	ITM_ADD_CARD,
-	ITM_COPY_CARD,
-	ITM_CUT_CARD,
-	ITM_PASTE_CARD,
 	ITM_DELETE_CARD,
 	ITM_SAVE_GRID,
 	ITM_LOAD_GRID,
@@ -53,13 +50,6 @@ enum Cards
 	card4,
 	card5,
 	card6,
-	card7,
-	card8,
-	card9,
-	card10,
-	card11,
-	card12,
-	card13,
 	noofcards,
 };
 

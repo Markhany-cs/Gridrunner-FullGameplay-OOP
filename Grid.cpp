@@ -21,7 +21,20 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
         PlayerList[i]->Draw(pOut);
     }
 }
+void Grid::CheckEndGame()
+{
+    bool playerreached99 = 0;
+    for (int i = 0; i < MaxPlayerCount; i++)
+        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() == 99)
+            playerreached99 = true;
+    if (playerreached99 && currPlayerNumber == 0)
+    {
+        endGame = true;
+        PrintErrorMessage("Game over! The round is finished and a player reached cell 99. Click to continue ...");
+    }
 
+
+}
 Grid::~Grid()
 {
     delete pIn;
@@ -100,8 +113,16 @@ Player* Grid::GetCurrentPlayer() const
 void Grid::ResetAllPlayers()
 {
     for (int i = 0; i < MaxPlayerCount; i++)
+
+    {
+        PlayerList[i]->ClearDrawing(pOut);
+        PlayerList[i]->SetCell(CellList[NumVerticalCells - 1][0]);
+        PlayerList[i]->Draw(pOut);
+
         PlayerList[i]->Reset();
+    }
     currPlayerNumber = 0;
+    endGame = false;
 }
 
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
@@ -163,8 +184,8 @@ void Grid::ClearGrid()
     {
         for (int j = 0; j < NumHorizontalCells; j++)
         {
-            CellPosition pos(i, j);
-            RemoveObjectFromCell(pos);
+            CellList[i][j]->DeleteGameObject();
+            ResetAllPlayers();
         }
     }
     ResetAllPlayers();

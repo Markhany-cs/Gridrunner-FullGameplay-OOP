@@ -12,6 +12,10 @@
 
 EditCardAction::EditCardAction(ApplicationManager* pApp):Action(pApp){}
 EditCardAction::~EditCardAction(){}
+void EditCardAction::Execute()
+{
+	ReadActionParameters();
+}
 void EditCardAction::getValidCell(CellPosition& pos)
 {
 	// Get pointers to Input / Output interfaces from Grid
@@ -44,14 +48,14 @@ void EditCardAction::getValidCell(CellPosition& pos)
 			pos = p;
 			valid = true;
 		}
-
-
-
-
-
 	}
 
 
+}
+void EditCardAction::CancelAction() {
+	Grid* pGrid = pManager->GetGrid();
+	Output* pOut = pGrid->GetOutput();
+	pOut->PrintMessage("You have cancelled the action");
 }
 void EditCardAction::ReadActionParameters()
 {

@@ -71,13 +71,11 @@ ActionType Input::GetUserAction() const
 			case ITM_ADD_CARD:   return ADD_CARD;
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
-			case ITM_COPY_CARD: return COPY_CARD;
-			case ITM_CUT_CARD:  return CUT_CARD;
-			case ITM_PASTE_CARD: return PASTE_CARD;
 			case ITM_DELETE_CARD: return DELETE_CARD;
 			case ITM_SAVE_GRID:  return SAVE_GRID;
 			case ITM_LOAD_GRID: return LOAD_GRID;
 			case ITM_CANCEL_ACTION: return CANCEL_ACTION;
+			case ITM_Edit_Card: return Edit_Card;
 			default: return EMPTY;
 			}
 		}
@@ -137,14 +135,7 @@ void Input::deletelastMouseclick()
 	pWind->FlushMouseQueue();   // deletes clicks that were made earlier //written in cmugraphics
 }
 //new complete the function according to your cancel icon place
-bool IsCancel(int x, int y)
+bool Input::IsCancel(int x, int y) const
 {
-
-	if (y >= 0 && y < UI.ToolBarHeight)
-	{
-		int ClickedItemOrder = (x / UI.MenuItemWidth);
-
-		return true;
-	}
-	return false;
+	return false;   // TODO: write the real check
 }

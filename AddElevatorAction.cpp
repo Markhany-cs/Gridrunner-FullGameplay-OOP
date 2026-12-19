@@ -15,6 +15,11 @@ AddElevatorAction::~AddElevatorAction()
 {
 }
 
+void AddElevatorAction::CancelAction() {
+    Grid* pGrid = pManager->GetGrid();
+    Output* pOut = pGrid->GetOutput();
+    pOut->PrintMessage("You have cancelled the action");
+}
 //Done by mark
 void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
@@ -56,7 +61,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
             
          }
         //Check if it contains another GameObject
-        while (pGrid->HasElevator(pos) || pGrid->HasCard(pos))
+        while (pGrid->Getcell(pos)->HasElevator()!=NULL || pGrid->Getcell(pos)->HasCard()!=NULL)
         {
             pOut->PrintMessage("this cell contain another GameObject, please select a valid cell : ");
             pos = pIn->GetCellClicked();

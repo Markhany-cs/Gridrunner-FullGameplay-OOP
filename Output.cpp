@@ -92,13 +92,6 @@ void Output::DrawCardNumber(const CellPosition& cellPos, int cardNum) const
 	cards[card4] = "images\\4.jpg";
 	cards[card5] = "images\\5.jpg";
 	cards[card6] = "images\\6.jpg";
-	cards[card7] = "images\\7.jpg";
-	cards[card8] = "images\\8.jpg";
-	cards[card9] = "images\\9.jpg";
-	cards[card10] = "images\\10.jpg";
-	cards[card11] = "images\\11.jpg";
-	cards[card12] = "images\\12.jpg";
-	cards[card13] = "images\\13.jpg";
 	for (int i = 1;i < noofcards;i++)
 	{
 		if (cardNum == i)
@@ -155,9 +148,6 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 	MenuItemImages[ITM_ADD_ELEVATOR] = "images\\Add_elevator.jpg";
 	MenuItemImages[ITM_ADD_CARD] = "images\\Add_card.jpg";
-	MenuItemImages[ITM_COPY_CARD] = "images\\Copy.jpg";
-	MenuItemImages[ITM_CUT_CARD] = "images\\Cut.jpg";
-	MenuItemImages[ITM_PASTE_CARD] = "images\\Paste.jpg";
 	MenuItemImages[ITM_DELETE_CARD] = "images\\Delete.jpg";
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Save_grid.jpg";
 	MenuItemImages[ITM_LOAD_GRID] = "images\\Load.jpg";
@@ -191,6 +181,8 @@ void Output::CreatePlayModeToolBar() const
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
 	MenuItemImages[ITM_New_game] = "images\\New_game.jpg";
 	MenuItemImages[ITM_Input_Dice_value] = "images\\Menu_InputDice.jpg";
+	
+
 	for (int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
@@ -206,9 +198,13 @@ void Output::PrintMessage(string msg) const
 //TODO --> DONE BY MARK
 void Output::PrintPlayersInfo(string info)
 {
+	pWind->SetPen(UI.ToolBarColor, 1);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->DrawRectangle(605, 0, UI.width, UI.ToolBarHeight);
+
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
-	int x = 605 + 180; //could be changed
+	int x = 605 ; //could be changed
 	int y = 0; //could be changed
 
 	pWind->DrawString(x, y, info);
