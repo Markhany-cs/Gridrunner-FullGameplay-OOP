@@ -197,7 +197,7 @@ Input* pIn = pGrid->GetInput();
 
 pOut->PrintMessage("Do you wish to launch a special attack instead of recharging?");
 string answer = pIn->GetString(pOut);
-if (answer != "y")
+if (answer != "Y")
 return false;
 
 pOut->PrintMessage("The number of the player you want to poison (0 to 3)");
