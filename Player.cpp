@@ -9,9 +9,7 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 	this->turnCount = 0;
 	justRolledDiceNum = 0;
 
-	poisonTurns = 0;
-	poisonedBy = NULL;
-	usedSpecialAttack = false;
+
 
 }
 
@@ -116,7 +114,6 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	if (SkipTurns > 0) 
 	{
 		SkipTurns--;
-		turnCount++;
 		if (turnCount >= 4) {
 			justRolledDiceNum = diceNumber;
 			wallet += (10 * justRolledDiceNum);
@@ -182,9 +179,7 @@ void Player::Reset()
 	SkipTurns = 0;
 	ExtraTurn = 0;
 	justRolledDiceNum = 0;
-	poisonTurns = 0;
-	poisonedBy = NULL;
-	usedSpecialAttack = false;
+
 	
 	
 }

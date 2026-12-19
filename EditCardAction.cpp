@@ -37,10 +37,10 @@ bool EditCardAction::getValidCell(CellPosition& pos)
 		CellPosition p(x, y);
 		Cell* pCell = new Cell(p);
 		if (p.IsValidCell() == false) {
-			pOut->PrintMessage("Enter a Valid Cell");
+			pGrid->PrintErrorMessage("Enter a Valid Cell");
 		}
 		else if (pGrid->Getcell(p)->HasCard()&& (pGrid->Getcell(p)->HasCard3() || pGrid->Getcell(p)->HasCard4())) {
-				pOut->PrintMessage("This Card Has No Parameters. The action has been cancelled");
+			pGrid->PrintErrorMessage("This Card Has No Parameters. The action has been cancelled");
 				//CancelAction();
 				return false;
 		}

@@ -23,17 +23,55 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
 }
 void Grid::CheckEndGame()
 {
-    bool playerreached99 = 0;
+    // The game only ends once the round is finished
+    if (currPlayerNumber != 0)
+        return;
+
+    int bestWallet = -1;
+    int winnersCount = 0;
+    int at99Count = 0;
+    string winners = "";
+
     for (int i = 0; i < MaxPlayerCount; i++)
-        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() == 99)
-            playerreached99 = true;
-    if (playerreached99 && currPlayerNumber == 0)
     {
-        endGame = true;
-        PrintErrorMessage("Game over! The round is finished and a player reached cell 99. Click to continue ...");
+        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() != 99)
+            continue;
+
+        at99Count++;
+        int w = PlayerList[i]->GetWallet();
+
+        if (w > bestWallet)             // new best wallet -> new leader
+        {
+            bestWallet = w;
+            winners = "P" + to_string(i);
+            winnersCount = 1;
+        }
+        else if (w == bestWallet)       // same wallet -> tie
+        {
+            winners += " & P" + to_string(i);
+            winnersCount++;
+        }
     }
 
+    if (at99Count == 0)
+        return;                         // nobody reached 99 yet
 
+    endGame = true;
+
+    if (at99Count == 1)
+    {
+        PrintErrorMessage("Game over! " + winners + " reached cell 99 and wins. Click to continue ...");
+    }
+    else if (winnersCount == 1)
+    {
+        PrintErrorMessage("Game over! " + to_string(at99Count) + " players reached cell 99. "
+            + winners + " wins with the highest wallet (" + to_string(bestWallet) + "). Click to continue ...");
+    }
+    else
+    {
+        PrintErrorMessage("Game over! It's a tie between " + winners
+            + " with " + to_string(bestWallet) + " coins each. Click to continue ...");
+    }
 }
 Grid::~Grid()
 {

@@ -19,9 +19,7 @@ class Player
 	int SkipTurns;
 	bool ExtraTurn;
 	//bonus Lojy
-	int poisonTurns; //turns of poisons left
-	Player* poisonedBy;  //who poisoned this player
-	bool usedSpecialAttack; //has this player already used his one attack?
+
 
 	
 public:
