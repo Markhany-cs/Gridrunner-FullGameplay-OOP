@@ -14,7 +14,7 @@ Cell::Cell(const CellPosition & pos) : position(pos)
 	pGameObject = NULL;
 }
 
-Cell::Cell(int v, int h) : position(v, h)
+Cell::Cell(int v, int h) : position(CellPosition::FromIndices(v,h))
 {
 	// Initializes data members (position & pGameObject)
 	pGameObject = NULL;

@@ -130,7 +130,7 @@ void Output::ClearGridArea() const
 	{
 		for (int j = 0; j < NumHorizontalCells; j++)
 		{
-			CellPosition cellPos(i, j);
+			CellPosition cellPos=CellPosition::FromIndices(i, j);
 			DrawCell(cellPos);
 		}
 	}
