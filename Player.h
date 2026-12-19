@@ -18,6 +18,10 @@ class Player
 	                       // it is used to indicate when to move and when to add to your wallet
 	int SkipTurns;
 	bool ExtraTurn;
+	//bonus Lojy
+	int poisonTurns; //turns of poisons left
+	Player* poisonedBy;  //who poisoned this player
+	bool usedSpecialAttack; //has this player already used his one attack?
 
 	
 public:
@@ -56,6 +60,13 @@ public:
 	
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                            // for example: P0(wallet, turnCount)
+
+
+	//bonus-LOJY
+	void ApplyPoison(Player* attacker);
+	void poisonEffect(int diceValue);
+	bool LaunchSpecialAttack(Grid* pGrid);
+
 	void Reset();
 };
 

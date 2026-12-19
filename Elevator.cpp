@@ -4,12 +4,15 @@
 #include "Cell.h" 
 #include <time.h>
 #include<string>
+
+
 Elevator::Elevator(const CellPosition& elevatorPos):GameObject(elevatorPos)
 {
     targetElevatorsCells = new Cell* [4];
     actualNumofConnectedElevators = 0;
     gameObjectCell = NULL;
     groupNo = 0;
+    loadedCount = 0;
 } 
 
 Elevator::~Elevator()
@@ -50,6 +53,8 @@ void Elevator::formElevatorsGroup()
 
     }
 }
+
+
 
 ///Done by mark
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
@@ -122,8 +127,23 @@ void Elevator::Save(ofstream& OutFile)
         OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
     OutFile << endl;
 }
-//load
+
+
+//load-Done LOJY
 void Elevator::Load(ifstream& InFile)
 {
-    return;
+    InFile >> loadedCount;
+    for (int i = 0; i < loadedCount; i++)
+        InFile >> loadedTargets[i];
 }
+
+void Elevator::ConnectTargets(Grid* pGrid)
+{
+    for (int i = 0; i < loadedCount; i++)
+    {
+        Cell* pTarget = pGrid->Getcell(CellPosition(loadedTargets[i]));
+        AddTargetElevatorCell(pTarget);
+    }
+}
+
+

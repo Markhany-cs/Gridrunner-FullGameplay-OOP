@@ -8,6 +8,7 @@ public:
 	void getValidCell(CellPosition& pos);
 	virtual void CancelAction();
 	virtual void ReadActionParameters();
+	virtual void Execute();
 	virtual ~EditCardAction();
 	
 };

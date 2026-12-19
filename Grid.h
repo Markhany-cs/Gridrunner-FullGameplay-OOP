@@ -52,6 +52,9 @@ public:
 
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
+    void PoisonPlayer(int victimnum, Player* attacker);  //addedforbonus-LOJY
+
+
     void ResetAllPlayers();
 
     // Search Operations
@@ -60,7 +63,7 @@ public:
 
 
     Elevator* GetNextElevator(const CellPosition& position); // Gets a Pointer to the first elevator after the passed "position"
-
+    void ConnectAllElevators();
     // File Persistence Delegation (No encapsulation breach)
    void SaveAll(ofstream& OutFile, ObjectType ObT);
    int CountObjects(ObjectType ObT) const;
@@ -75,5 +78,6 @@ public:
 
     void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
                                         // We added this function once here because it is used many times by other classes
+    void CheckEndGame();
     ~Grid(); // A destructor for any needed deallcations
 };

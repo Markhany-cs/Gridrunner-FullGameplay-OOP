@@ -1,3 +1,4 @@
+
 #include "Player.h"
 
 #include "GameObject.h"
@@ -8,6 +9,9 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 	this->turnCount = 0;
 	justRolledDiceNum = 0;
 
+	poisonTurns = 0;
+	poisonedBy = NULL;
+	usedSpecialAttack = false;
 
 }
 
@@ -25,8 +29,9 @@ Cell* Player::GetCell() const
 
 void Player::SetWallet(int wallet)
 {
-	if(wallet>=0)
-	this->wallet = wallet;
+	if (wallet >= 0)
+		this->wallet = wallet;
+	else this->wallet = 0;
 }
 
 int Player::GetWallet() const
@@ -71,7 +76,7 @@ bool Player::HasExtraTurns()
 void Player::ClearDrawing(Output* pOut) const
 {
 	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
-	pOut->DrawPlayer(pCell->GetCellPosition(), 0, cellColor);
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 	//Done by Mark.
 
 }
@@ -93,10 +98,16 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		{
 			SkipTurns--;
 			wallet += 30;
+			turnCount = 0;
+			pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
+			return;
+		
 		}
 	    else
 	    {
 		justRolledDiceNum = diceNumber;
+		//addedforbonus-lojy
+		if(!LaunchSpecialAttack(pGrid))
 		wallet += (10 * justRolledDiceNum);
 		turnCount = 0;
 		return;
@@ -105,18 +116,19 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	if (SkipTurns > 0) 
 	{
 		SkipTurns--;
+		turnCount++;
+		//addedforbonus-lojy
+		poisonEffect(diceNumber);
 		pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
 		return;
 
 	}
-	if (pGrid->GetCurrentPlayer()->GetWallet() == 0)
+	if (pGrid->GetCurrentPlayer()->GetWallet() <= 0)
 	{
-		Output* pOut = pGrid->GetOutput();
-		pOut->PrintMessage("You cant move this turn because you have no money ...");
+		pGrid->PrintErrorMessage("You cant move this turn because you have no money ... Click to continue ...");
 		return;
 	}
-	else
-	{
+
 		justRolledDiceNum = diceNumber;
 		CellPosition newPos;
 		newPos = CellPosition::GetCellPositionFromNum(pCell->GetCellPosition().GetCellNum() + justRolledDiceNum);
@@ -127,15 +139,13 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		{
 			stepCount = stepCount + (99 - pCell->GetCellPosition().GetCellNum());
 			pGrid->UpdatePlayerCell(this, last);
-			pGrid->UpdateInterface();
 		}
 		else
 		{
 			stepCount = stepCount + justRolledDiceNum;
 			pGrid->UpdatePlayerCell(this, newPos);
-			pGrid->UpdateInterface();
 		}
-	}
+
 	//3-Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos"
 	pGrid->UpdatePlayerCell(this, pCell->GetCellPosition());
 
@@ -149,10 +159,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		pCell->GetGameObject()->Apply(pGrid,this);
 	}
 	//7- Check if the player reached the end cell of the whole game
-	if(pCell->GetCellPosition().GetCellNum() == 99)
-	{
-		pGrid->SetEndGame(true);
-	}
+	
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const
@@ -162,10 +169,61 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(turnCount) + ")";
 }
 
+void Player::ApplyPoison(Player* attacker)
+{
+	poisonTurns = 5;
+	poisonedBy = attacker;
+}
+
+void Player::poisonEffect(int diceValue)
+{
+	if (poisonTurns <= 0)
+		return; 
+		wallet -= diceValue;
+		poisonedBy->SetWallet(poisonedBy->GetWallet() + diceValue);
+		poisonTurns--;
+		if (poisonTurns == 0)
+			poisonedBy = NULL;
+
+
+}
+
+bool Player::LaunchSpecialAttack(Grid* pGrid)
+{if (usedSpecialAttack)
+	return false;
+
+Output* pOut = pGrid->GetOutput();
+Input* pIn = pGrid->GetInput();
+
+pOut->PrintMessage("Do you wish to launch a special attack instead of recharging?");
+string answer = pIn->GetString(pOut);
+if (answer != "y")
+return false;
+
+pOut->PrintMessage("The number of the player you want to poison (0 to 3)");
+int victimnum = pIn->GetInteger(pOut);
+if (victimnum >= 0 && victimnum < 4 && victimnum != playerNum)
+{
+	pGrid->PoisonPlayer(victimnum, this);
+	usedSpecialAttack = true;
+	return true;
+}
+pGrid->PrintErrorMessage("Invalid player.No attack launche.Click to continue...");
+return false;
+}
+
 void Player::Reset()
 {
 	stepCount = 0;
 	wallet = 100;
 	turnCount = 0;
+	SkipTurns = 0;
+	ExtraTurn = 0;
+	justRolledDiceNum = 0;
+	poisonTurns = 0;
+	poisonedBy = NULL;
+	usedSpecialAttack = false;
+	SetCell(0);
+	
 }
 	
