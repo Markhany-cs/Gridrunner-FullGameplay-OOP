@@ -137,5 +137,14 @@ void Input::deletelastMouseclick()
 //new complete the function according to your cancel icon place
 bool Input::IsCancel(int x, int y) const
 {
-	return false;   // TODO: write the real check
+	if (UI.InterfaceMode == MODE_DESIGN)
+	{
+		if ((y > UI.ToolBarHeight) && (y < UI.ToolBarHeight - UI.CellHeight))
+		{
+			int ClickedItem = x / UI.CellWidth;
+			return ClickedItem == ITM_CANCEL_ACTION;
+		}
+	}
+	
+	return false;   // TODO: write the real check--DONE LOJY
 }
