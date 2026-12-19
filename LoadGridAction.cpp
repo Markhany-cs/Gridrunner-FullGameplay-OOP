@@ -33,13 +33,15 @@ void LoadGridAction::Execute() {
 		pGrid->PrintErrorMessage("Error: no file name entered.Click to continue...");
 		return;
 	}
-	ifstream InFile(fileName + ".txt");
+	ifstream InFile("Saved_grids\\" + fileName + ".txt");
 	if (!InFile.is_open())
 	{
 		pGrid->PrintErrorMessage("Error:cannot open the file.Click to continue...");
 		return;
 	}
 	pGrid->ClearGrid();
+	pGrid->ResetAllPlayers();
+
 	 
 	int numElevators;
 	InFile >> numElevators;

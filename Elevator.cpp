@@ -129,7 +129,7 @@ void Elevator::Save(ofstream& OutFile)
 }
 
 
-//load-Done LOJY
+//Done LOJY
 void Elevator::Load(ifstream& InFile)
 {
     InFile >> loadedCount;

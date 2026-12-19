@@ -220,7 +220,7 @@ void Player::Reset()
 	SkipTurns = 0;
 	ExtraTurn = 0;
 	justRolledDiceNum = 0;
-	SetCell(0);
+	
 	
 }
 	
