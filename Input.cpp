@@ -141,7 +141,7 @@ bool Input::IsCancel(int x, int y) const
 	{
 		if ((y >= 0) && (y < UI.ToolBarHeight))
 		{
-			int ClickedItem = x / UI.CellWidth;
+			int ClickedItem = x / UI.MenuItemWidth;
 			return ClickedItem == ITM_CANCEL_ACTION;
 		}
 	}
