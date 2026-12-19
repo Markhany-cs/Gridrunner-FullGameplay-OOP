@@ -82,19 +82,6 @@ void LoadGridAction::Execute() {
 		}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 LoadGridAction::~LoadGridAction()
 {
 }
