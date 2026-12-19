@@ -14,11 +14,11 @@ public:
 	AddCardAction(ApplicationManager *pApp); // A Constructor
 		
 	virtual void ReadActionParameters(); // Reads AddCardAction action parameters (cardNumber, cardPosition)
-	void getValidCell(CellPosition& pos);
+	bool getValidCell(CellPosition& pos);
 	virtual void Execute(); // Creates a new Card Object of the specific Card Number
 	                        // and Reads the Parameters of This Card Number (if any)
 	                        // then Sets this Card Object to GameObject Pointer of its Cell
-	virtual void CancelAction();
+	//virtual void CancelAction();
 	virtual ~AddCardAction(); // A Virtual Destructor
 };
 

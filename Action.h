@@ -10,7 +10,7 @@ class Action
 protected:
 
 	ApplicationManager *pManager;	// Actions needs ApplicationManager to do their job
-
+	bool cancelled;
 public:
 
 	Action(ApplicationManager *pApp=NULL);  // Constructor
@@ -22,6 +22,7 @@ public:
 
 	virtual void Execute() = 0;  // Executes action (code depends on action type so virtual)
 	
+	virtual void CancelAction();
 
 	virtual ~Action();  // Virtual Destructor
 };

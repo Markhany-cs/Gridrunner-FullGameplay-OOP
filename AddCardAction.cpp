@@ -18,13 +18,8 @@ AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 AddCardAction::~AddCardAction()
 {
 }
-void AddCardAction::CancelAction() {
-	Grid* pGrid = pManager->GetGrid();
-	Output* pOut = pGrid->GetOutput();
-	pOut->PrintMessage("You have cancelled the action");
-}
 //Complete the function with all Card validation
-void AddCardAction::getValidCell(CellPosition& pos)
+bool AddCardAction::getValidCell(CellPosition& pos)
 {
 	// Get pointers to Input / Output interfaces from Grid
 	Grid* pGrid = pManager->GetGrid();
@@ -40,7 +35,7 @@ void AddCardAction::getValidCell(CellPosition& pos)
 		if (pIn->IsCancel(x, y))
 		{
 			CancelAction();
-			return;
+			return false;
 		}
 		CellPosition p(x, y);
 		pos = p;
