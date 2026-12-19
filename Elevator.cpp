@@ -127,11 +127,8 @@ void Elevator::Save(ofstream& OutFile)
         OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
     OutFile << endl;
 }
-//load
-void Elevator::Load(ifstream& InFile)
-{
-    return;
-}
+
+
 //load-Done LOJY
 void Elevator::Load(ifstream& InFile)
 {
@@ -144,7 +141,7 @@ void Elevator::ConnectTargets(Grid* pGrid)
 {
     for (int i = 0; i < loadedCount; i++)
     {
-        Cell* pTarget = pGrid->Getcell(CellPosition(loadedTargets[i]);
+        Cell* pTarget = pGrid->Getcell(CellPosition(loadedTargets[i]));
         AddTargetElevatorCell(pTarget);
     }
 }
