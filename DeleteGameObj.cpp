@@ -24,10 +24,10 @@ void DeleteGameObj::Execute() {
 	Grid* pGrid = pManager->GetGrid();
 	if (!cellpos.IsValidCell())
 	{
-		pGrid->PrintErrorMessage("Error:Action canceled invalid cell. Click to continue...");
+		pGrid->PrintErrorMessage("Error:Action canceled or invalid cell. Click to continue...");
 		return;
 	}
-	pGrid->RemoveObjectFromCell(cellpos);
+	pGrid->DeleteObjFromCell(cellpos);
 
 }
 
