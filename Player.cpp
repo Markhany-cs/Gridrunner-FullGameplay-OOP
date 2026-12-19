@@ -195,7 +195,7 @@ bool Player::LaunchSpecialAttack(Grid* pGrid)
 Output* pOut = pGrid->GetOutput();
 Input* pIn = pGrid->GetInput();
 
-pOut->PrintMessage("Do you wish to launch a special attack instead of recharging? Enter Y.");
+pOut->PrintMessage("Do you wish to launch a special attack instead of recharging? Enter Y to attack .");
 string answer = pIn->GetString(pOut);
 if (answer != "Y")
 return false;
