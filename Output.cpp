@@ -181,6 +181,8 @@ void Output::CreatePlayModeToolBar() const
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
 	MenuItemImages[ITM_New_game] = "images\\New_game.jpg";
 	MenuItemImages[ITM_Input_Dice_value] = "images\\Menu_InputDice.jpg";
+	
+
 	for (int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
@@ -196,6 +198,10 @@ void Output::PrintMessage(string msg) const
 //TODO --> DONE BY MARK
 void Output::PrintPlayersInfo(string info)
 {
+	pWind->SetPen(UI.ToolBarColor, 1);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->DrawRectangle(605, 0, UI.width, UI.ToolBarHeight);
+
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
 	int x = 605 ; //could be changed

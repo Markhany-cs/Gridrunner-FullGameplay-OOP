@@ -21,7 +21,20 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
         PlayerList[i]->Draw(pOut);
     }
 }
+void Grid::CheckEndGame()
+{
+    bool playerreached99 = 0;
+    for (int i = 0; i < MaxPlayerCount; i++)
+        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() == 99)
+            playerreached99 = true;
+    if (playerreached99 && currPlayerNumber == 0)
+    {
+        endGame = true;
+        PrintErrorMessage("Game over! The round is finished and a player reached cell 99. Click to continue ...");
+    }
 
+
+}
 Grid::~Grid()
 {
     delete pIn;

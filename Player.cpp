@@ -96,6 +96,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 			wallet += 30;
 			turnCount = 0;
 			pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
+			return;
 		
 		}
 	    else
@@ -114,11 +115,9 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		return;
 
 	}
-	if (pGrid->GetCurrentPlayer()->GetWallet() == 0)
+	if (pGrid->GetCurrentPlayer()->GetWallet() <= 0)
 	{
-		Output* pOut = pGrid->GetOutput();
-		turnCount++;
-		pOut->PrintMessage("You cant move this turn because you have no money ...");
+		pGrid->PrintErrorMessage("You cant move this turn because you have no money ... Click to continue ...");
 		return;
 	}
 
@@ -152,10 +151,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		pCell->GetGameObject()->Apply(pGrid,this);
 	}
 	//7- Check if the player reached the end cell of the whole game
-	if(pCell->GetCellPosition().GetCellNum() == 99)
-	{
-		pGrid->SetEndGame(true);
-	}
+	
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const
@@ -173,5 +169,7 @@ void Player::Reset()
 	SkipTurns = 0;
 	ExtraTurn = 0;
 	justRolledDiceNum = 0;
+	SetCell(0);
+	
 }
 	

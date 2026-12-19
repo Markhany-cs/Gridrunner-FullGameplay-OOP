@@ -12,6 +12,10 @@
 
 EditCardAction::EditCardAction(ApplicationManager* pApp):Action(pApp){}
 EditCardAction::~EditCardAction(){}
+void EditCardAction::Execute()
+{
+	ReadActionParameters();
+}
 void EditCardAction::getValidCell(CellPosition& pos)
 {
 	// Get pointers to Input / Output interfaces from Grid

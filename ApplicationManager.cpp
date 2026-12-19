@@ -12,6 +12,7 @@
 #include "ToDesignModeAction.h"
 #include "Action.h"
 #include"DeleteGameObj.h"
+#include "EditCardAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -79,11 +80,10 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new SaveGridAction(this);
          break;
     case LOAD_GRID:
-        //todo
+        pAct = new LoadGridAction(this);
         break;
 
     case  EXIT_playmode:
-        //todo
         break;
    
     case  ROLL_DICE:
@@ -93,7 +93,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case New_game:
         pAct = new NewGameAction(this);
         break;
-        
+    case Edit_Card:
+        pAct = new EditCardAction(this);
+        break;
           
     case  Input_Dice_value:
         pAct = new InputDiceValueAction(this);
