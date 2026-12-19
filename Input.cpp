@@ -139,7 +139,7 @@ bool Input::IsCancel(int x, int y) const
 {
 	if (UI.InterfaceMode == MODE_DESIGN)
 	{
-		if ((y >= 0) && (y < UI.ToolBarHeight - UI.CellHeight))
+		if ((y >= 0) && (y < UI.ToolBarHeight))
 		{
 			int ClickedItem = x / UI.CellWidth;
 			return ClickedItem == ITM_CANCEL_ACTION;
