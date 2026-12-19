@@ -223,7 +223,7 @@ void Player::Reset()
 	poisonTurns = 0;
 	poisonedBy = NULL;
 	usedSpecialAttack = false;
-	SetCell(0);
+	
 	
 }
 	
