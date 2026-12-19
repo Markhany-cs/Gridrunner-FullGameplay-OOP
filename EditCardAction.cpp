@@ -16,7 +16,7 @@ void EditCardAction::Execute()
 {
 	ReadActionParameters();
 }
-void EditCardAction::getValidCell(CellPosition& pos)
+bool EditCardAction::getValidCell(CellPosition& pos)
 {
 	// Get pointers to Input / Output interfaces from Grid
 	Grid* pGrid = pManager->GetGrid();
@@ -32,7 +32,7 @@ void EditCardAction::getValidCell(CellPosition& pos)
 		if (pIn->IsCancel(x, y))
 		{
 			CancelAction();
-			return;
+			return false;
 		}
 		CellPosition p(x, y);
 		Cell* pCell = new Cell(p);
@@ -40,9 +40,9 @@ void EditCardAction::getValidCell(CellPosition& pos)
 			pOut->PrintMessage("Enter a Valid Cell");
 		}
 		else if (pGrid->Getcell(p)->HasCard()&& (pGrid->Getcell(p)->HasCard3() || pGrid->Getcell(p)->HasCard4())) {
-				pOut->PrintMessage("This Card Has No Parameters");
-				CancelAction();
-				return;
+				pOut->PrintMessage("This Card Has No Parameters. The action has been cancelled");
+				//CancelAction();
+				return false;
 		}
 		else {
 			pos = p;
@@ -52,11 +52,6 @@ void EditCardAction::getValidCell(CellPosition& pos)
 
 
 }
-void EditCardAction::CancelAction() {
-	Grid* pGrid = pManager->GetGrid();
-	Output* pOut = pGrid->GetOutput();
-	pOut->PrintMessage("You have cancelled the action");
-}
 void EditCardAction::ReadActionParameters()
 {
 	// Done by Kerolus
@@ -65,7 +60,9 @@ void EditCardAction::ReadActionParameters()
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
-	getValidCell(cardPosition);
+	pOut->PrintMessage("Choose a cell to put the card in..");
+	if (!getValidCell(cardPosition))
+		return;
 	Card* pCard = pGrid->Getcell(cardPosition)->HasCard();
 	CardOne* one = dynamic_cast<CardOne*>(pCard);
 	CardTwo* two = dynamic_cast<CardTwo*>(pCard);

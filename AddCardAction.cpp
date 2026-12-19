@@ -54,6 +54,7 @@ bool AddCardAction::getValidCell(CellPosition& pos)
 		else {
 			
 			valid = true;
+			return true;
 		}
 		
 
@@ -73,7 +74,8 @@ void AddCardAction::ReadActionParameters()
 	Input* pIn = pGrid->GetInput();
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
 	pOut->PrintMessage("Choose a cell to put the card in..");
-	getValidCell(cardPosition);
+	if (!getValidCell(cardPosition))
+		return;
 	
 	// 3- Read a correct "cardNumber" parameter and set its data member
 	pOut->PrintMessage("Enter a Card Number from 1 to 6: ");
@@ -96,6 +98,7 @@ void AddCardAction::Execute()
 	// == Here are some guideline steps (numbered below) to implement this function ==
 	// 1- The first line of any Action Execution is to read its parameter first
 	ReadActionParameters();
+	if (cancelled) return;
 	// 2- Switch case on cardNumber data member and create the appropriate card object type
 	Card * pCard = NULL; // will point to the card object type
 	switch (cardNumber)

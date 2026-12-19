@@ -16,7 +16,7 @@ class AddElevatorAction : public Action
 
 public:
     AddElevatorAction(ApplicationManager *pApp); // Constructor
-    void getValidCell(CellPosition& pos, bool isTargetCellElevator);  //returns true if the cell passes all validation rules and sets pos.
+    bool getValidCell(CellPosition& pos, bool isTargetCellElevator);  //returns true if the cell passes all validation rules and sets pos.
 
     virtual void ReadActionParameters(); // Prompts user and reads elevator cell coordinates & target count
     virtual void Execute(); // Validates inputs, creates Elevator object, and adds it to the grid

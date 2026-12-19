@@ -5,8 +5,7 @@ private:
 	CellPosition cardPosition;
 public:
 	EditCardAction(ApplicationManager* pApp);
-	void getValidCell(CellPosition& pos);
-	virtual void CancelAction();
+	bool getValidCell(CellPosition& pos);
 	virtual void ReadActionParameters();
 	virtual void Execute();
 	virtual ~EditCardAction();

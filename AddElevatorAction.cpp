@@ -21,7 +21,7 @@ void AddElevatorAction::CancelAction() {
     pOut->PrintMessage("You have cancelled the action");
 }
 //Done by mark
-void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
+bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
     // Get pointers to Input / Output interfaces from Grid
     Grid* pGrid = pManager->GetGrid();
@@ -34,14 +34,13 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
     {
 
         int x = -1; int y = -1;
-        pIn->GetPointClicked(x,y);
-
-        if (pIn->IsCancel(x,y))
+        pIn->GetPointClicked(x, y);
+        if (pIn->IsCancel(x, y))
         {
             CancelAction();
-            return;
+            return false;
         }
-        CellPosition p((y - UI.ToolBarHeight) / UI.CellHeight, x / UI.CellWidth);
+        CellPosition p(x, y);
         pos = p;
     
         //General Validation

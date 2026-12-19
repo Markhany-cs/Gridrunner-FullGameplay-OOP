@@ -74,7 +74,9 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
     if (pos.IsValidCell())
     {
         CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL);
+        CellList[pos.VCell()][pos.HCell()]->DrawCellOrCard(pOut);
     }
+    
 }
 
 void Grid::DeleteObjFromCell(const CellPosition& pos)
