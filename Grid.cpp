@@ -23,54 +23,55 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
 }
 void Grid::CheckEndGame()
 {
-    // The game only ends once the round is finished
-    if (currPlayerNumber != 0)
+    if (currPlayerNumber != 0) //el game msh hatkhls 8er lw el turn 3la el p0 yaani el round khelst
         return;
 
-    int bestWallet = -1;
+    int winnerwallet = -1;
     int winnersCount = 0;
-    int at99Count = 0;
+    int atlastcell = 0;
     string winners = "";
-
+    //1]get the number of the winners and the massege to print
     for (int i = 0; i < MaxPlayerCount; i++)
     {
-        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() != 99)
+        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() != 99) //yaani lw el player dh mwslsh akhr cell
+        {
             continue;
+        }
 
-        at99Count++;
+        atlastcell++;
         int w = PlayerList[i]->GetWallet();
 
-        if (w > bestWallet)             // new best wallet -> new leader
+        if (w > winnerwallet)             // new best wallet-->this player is the new leader 
         {
-            bestWallet = w;
+            winnerwallet = w;
             winners = "P" + to_string(i);
             winnersCount = 1;
         }
-        else if (w == bestWallet)       // same wallet -> tie
+        else if (w == winnerwallet)       // 2 players has the same wallet-->tie
         {
             winners += " & P" + to_string(i);
             winnersCount++;
         }
     }
 
-    if (at99Count == 0)
-        return;                         // nobody reached 99 yet
-
-    endGame = true;
-
-    if (at99Count == 1)
+    if (atlastcell == 0)   //if no player has reached the lastcell yet
     {
-        PrintErrorMessage("Game over! " + winners + " reached cell 99 and wins. Click to continue ...");
+        return;
     }
-    else if (winnersCount == 1)
+
+       endGame = true;
+
+    if (atlastcell == 1) //if only one player reached the finsh line
     {
-        PrintErrorMessage("Game over! " + to_string(at99Count) + " players reached cell 99. "
-            + winners + " wins with the highest wallet (" + to_string(bestWallet) + "). Click to continue ...");
+        PrintErrorMessage("Game over! and the winner is " + winners + " .Click to continue ...");
     }
-    else
+    else if (winnersCount == 1) //if more than one player reached the last cell but only one is the wnner
     {
-        PrintErrorMessage("Game over! It's a tie between " + winners
-            + " with " + to_string(bestWallet) + " coins each. Click to continue ...");
+        PrintErrorMessage("Game over! " + winners + " wins with the highest wallet (" + to_string(winnerwallet) + "). Click to continue ...");
+    }
+    else //More than one player reached the last cell and all are tie
+    {
+        PrintErrorMessage("Game over! It's a tie between " + winners + ".Click to continue ...");
     }
 }
 Grid::~Grid()
