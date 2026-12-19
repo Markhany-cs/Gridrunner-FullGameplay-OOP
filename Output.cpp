@@ -182,6 +182,7 @@ void Output::CreatePlayModeToolBar() const
 	MenuItemImages[ITM_New_game] = "images\\New_game.jpg";
 	MenuItemImages[ITM_Input_Dice_value] = "images\\Menu_InputDice.jpg";
 	
+	
 
 	for (int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);

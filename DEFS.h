@@ -22,6 +22,7 @@ enum ActionType // Supported user actions
 	ROLL_DICE,
 	New_game,
 	Input_Dice_value,
+	
 
 	// [3] Navigation / Click Areas
 	EMPTY,			// Toolbar empty space

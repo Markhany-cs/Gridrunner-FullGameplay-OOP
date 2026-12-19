@@ -6,6 +6,7 @@
 #include"ApplicationManager.h"
 
 
+
 SaveGridAction::SaveGridAction(ApplicationManager* pApp):Action(pApp)
 {
 }
@@ -26,15 +27,17 @@ void SaveGridAction::ReadActionParameters() {
 void SaveGridAction::Execute() {
 	ReadActionParameters();
 	Grid* pGrid = pManager->GetGrid();
-	ofstream Outfile(fileName + ".txt");
+	ofstream Outfile("Saved_grids\\" + fileName + ".txt");
 	if (!Outfile.is_open())
 	{
 		pGrid->PrintErrorMessage("Error: Cannot open the file .Click to continue...");
 		return;
-	}Outfile << pGrid->CountObjects(Elevator_Type) << endl;
+	}
+	Outfile << pGrid->CountObjects(Elevator_Type) << endl;
 	pGrid->SaveAll(Outfile, Elevator_Type);
 	Outfile << pGrid->CountObjects(Card_Type) << endl;
 	pGrid->SaveAll(Outfile, Card_Type);
+	
 	Outfile.close();
 
 }

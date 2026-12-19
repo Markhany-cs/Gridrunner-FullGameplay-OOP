@@ -195,9 +195,9 @@ bool Player::LaunchSpecialAttack(Grid* pGrid)
 Output* pOut = pGrid->GetOutput();
 Input* pIn = pGrid->GetInput();
 
-pOut->PrintMessage("Do you wish to launch a special attack instead of recharging?");
+pOut->PrintMessage("Do you wish to launch a special attack instead of recharging? Enter Y to attack .");
 string answer = pIn->GetString(pOut);
-if (answer != "y")
+if (answer != "Y")
 return false;
 
 pOut->PrintMessage("The number of the player you want to poison (0 to 3)");
@@ -223,7 +223,7 @@ void Player::Reset()
 	poisonTurns = 0;
 	poisonedBy = NULL;
 	usedSpecialAttack = false;
-	SetCell(0);
+	
 	
 }
 	
