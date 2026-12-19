@@ -9,6 +9,7 @@ AddElevatorAction::AddElevatorAction(ApplicationManager *pApp) : Action(pApp)
 {
     // Initializes the pManager pointer of Action via base class constructor
     actualNumberOftargetPositions = 0;
+    cancelled = false;
 }
 
 AddElevatorAction::~AddElevatorAction()
@@ -23,7 +24,8 @@ bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
 
-    
+   
+ 
     bool valid = false;
     while (!valid)
     {
@@ -70,6 +72,7 @@ bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
             return true;
         }
     }
+    return true;
 }
 //Done by mark
 void AddElevatorAction::ReadActionParameters()
@@ -108,9 +111,9 @@ void AddElevatorAction::ReadActionParameters()
         targetPositions[i]=targetPos;
     }
 
-    // Clear status bar after reading inputs
     pOut->ClearStatusBar();
 }
+
 
 // Execute the action
 void AddElevatorAction::Execute() 

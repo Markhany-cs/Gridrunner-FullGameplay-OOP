@@ -77,6 +77,8 @@ void Player::ClearDrawing(Output* pOut) const
 {
 	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
 	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
+	pCell->DrawCellOrCard(pOut);
+	pCell->DrawElevator(pOut);
 	//Done by Mark.
 
 }

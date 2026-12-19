@@ -87,9 +87,17 @@ void Grid::DeleteObjFromCell(const CellPosition& pos)
 
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 {
+    Cell* oldCell = player->GetCell();
     player->ClearDrawing(pOut);
-    Cell* newCell = CellList[newPosition.VCell()][newPosition.HCell()];
-    player->SetCell(newCell);
+
+    for (int i = 0; i < MaxPlayerCount; i++)
+    {
+        if (PlayerList[i] != player && PlayerList[i]->GetCell() == oldCell)
+            PlayerList[i]->Draw(pOut);
+    }
+
+
+    player->SetCell(CellList[newPosition.VCell()][newPosition.HCell()]);
     player->Draw(pOut);
 }
 
@@ -128,6 +136,7 @@ void Grid::ResetAllPlayers()
 
         PlayerList[i]->Reset();
     }
+  
     currPlayerNumber = 0;
     endGame = false;
 }

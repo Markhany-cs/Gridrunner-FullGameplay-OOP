@@ -18,21 +18,21 @@ Output::Output()
 	UI.CellWidth = UI.width / NumHorizontalCells - 1;
 	UI.CellHeight = (UI.height - UI.ToolBarHeight - UI.StatusBarHeight) / NumVerticalCells;
 
-	//Spiderman theme
-	UI.MsgColor = DARKBG;
-	UI.PlayerInfoColor = ORANGE;
+	
+	UI.MsgColor = NEON_CYAN;
+	UI.PlayerInfoColor = NEON_CYAN;
 	UI.ToolBarColor = DARKBG;
-	UI.StatusBarColor = SOFTPEACH;
+	UI.StatusBarColor = DARKBG;
 
-	UI.GridLineColor = ORANGE;
+	UI.GridLineColor = NEON_CYAN;
 
 	UI.CellColor_NoCard = DARKBG;
 	UI.CellNumFont = 12;
-	UI.CellNumColor = BLUE;
+	UI.CellNumColor = NEON_CYAN;
 
-	UI.CellColor_HasCard = ORANGE;
+	UI.CellColor_HasCard = DARKTEAL;
 	UI.CardNumFont = 24;
-	UI.CardNumColor = DARKBG;
+	UI.CardNumColor = NEON_CYAN;
 
 
 
@@ -219,7 +219,7 @@ void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
 	int cellStartY = GetCellStartY(cellPos);
 
 	pWind->SetPen(UI.GridLineColor, 1);
-	if (cardNum == -1)  //send -1 to draw emptu cell // used in delete
+	if (cardNum == -1)  //send -1 to draw empty cell // used in delete
 		pWind->SetBrush(UI.CellColor_NoCard);
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
