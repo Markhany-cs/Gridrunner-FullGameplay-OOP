@@ -19,7 +19,7 @@ public:
 	void GetPointClicked(int& x, int& y) const;
 	string GetString(Output* pO) const;
 	int GetInteger(Output* pO) const;
-
+	CellPosition GetCellFromPoint(int x, int y) const;
 	ActionType GetUserAction() const;
 	CellPosition GetCellClicked() const;
 	void deletelastMouseclick(); //to delete the last click to fix somthing in add card action //written in cmugraphics

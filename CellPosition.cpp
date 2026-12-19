@@ -9,14 +9,14 @@ CellPosition::CellPosition()
 	hCell = -1;
 }
 
-CellPosition::CellPosition(int v, int h)
-{
-	vCell = -1;
-	hCell = -1;
-
-	SetVCell(v);
-	SetHCell(h);
-}
+//CellPosition::CellPosition(int v, int h)
+//{
+//	vCell = -1;
+//	hCell = -1;
+//
+//	SetVCell(v);
+//	SetHCell(h);
+//}
 
 CellPosition::CellPosition(int cellNum)
 {
@@ -57,15 +57,11 @@ int CellPosition::HCell() const
 //TODO -> Done By Kerolus
 bool CellPosition::IsValidCell() const //validates the cell's position
 {
-	if (this->GetCellNum() >= 1 && this->GetCellNum() <= 99) {
+	if (hCell >= 0 && hCell <= 10 && vCell >= 0 && vCell <= 8) {
 		return true;
 	}
-	else if (hCell >= 0 && hCell <= 10 && vCell >= 0 && vCell <= 8) {
-		return true;
-	}
-	else { return false; }
+	return false;
 }
-
 int CellPosition::GetCellNum() const
 {
 	return GetCellNumFromPosition(*this);
@@ -87,6 +83,7 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum) //return a cellpo
 	cellPos.SetVCell(8 - ((cellNum - 1) / 11));
 	return cellPos;
 }
+
 
 //TODO -> Done By Kerolus
 void CellPosition::AddCellNum(int addedNum) //add the given number to cell position
@@ -110,7 +107,7 @@ void CellPosition::GetCellStartPixel(int& x, int& y) const
 	y = UI.ToolBarHeight + vCell * UI.CellHeight;
 }
 //new/////////////////////////////////////////////////////////////////////
-/*CellPosition::CellPosition(int x, int y)
+CellPosition::CellPosition(int x, int y)
 {
 
 	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
@@ -122,7 +119,7 @@ void CellPosition::GetCellStartPixel(int& x, int& y) const
 		SetHCell(h);
 	}
 }
-*/
+
 //new
 CellPosition::CellPosition(const CellPosition& other)
 {

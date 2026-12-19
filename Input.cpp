@@ -114,21 +114,21 @@ ActionType Input::GetUserAction() const
 }
 
 //DONE-LOJY
+CellPosition Input::GetCellFromPoint(int x, int y) const
+{
+	CellPosition cellPos;   // (-1,-1)
+	if (x >= 0 && y >= UI.ToolBarHeight && y < UI.height - UI.StatusBarHeight)
+	{
+		cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
+		cellPos.SetHCell(x / UI.CellWidth);
+	}
+	return cellPos;
+}
 CellPosition Input::GetCellClicked() const
 {
 	int x, y;
 	pWind->WaitMouseClick(x, y);
-
-	CellPosition cellPos;
-	if (UI.InterfaceMode == MODE_DESIGN)
-	{
-		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
-		{
-			cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
-			cellPos.SetHCell(x / UI.CellWidth);
-		}
-	}
-	return cellPos;
+	return GetCellFromPoint(x, y);
 }
 void Input::deletelastMouseclick()
 {
