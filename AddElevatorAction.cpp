@@ -16,11 +16,6 @@ AddElevatorAction::~AddElevatorAction()
 {
 }
 
-void AddElevatorAction::CancelAction() {
-    Grid* pGrid = pManager->GetGrid();
-    Output* pOut = pGrid->GetOutput();
-    pOut->PrintMessage("You have cancelled the action");
-}
 //Done by mark
 bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator)
 {
@@ -44,40 +39,38 @@ bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         }
         CellPosition p(x, y);
         pos = p;
-    
         //General Validation
         if (!pos.IsValidCell())
         {
             pGrid->PrintErrorMessage("Error: Elevator cannot be placed out of the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
-            continue;
         }
 
         //Validation of target the same start cell
-       if (isTargetCellElevator)
+       else if (isTargetCellElevator)
          {
            if (startPos.GetCellNum() == pos.GetCellNum())
            {
                pGrid->PrintErrorMessage("this cell is the source elevator, please select a valid cell...: ");
-               continue;
+               
            }
             
          }
         //Check if it contains another GameObject
-        if (pGrid->Getcell(pos)->HasElevator()!=NULL || pGrid->Getcell(pos)->HasCard()!=NULL)
+        else if (pGrid->Getcell(pos)->HasElevator()!=NULL || pGrid->Getcell(pos)->HasCard()!=NULL)
         {
             pGrid->PrintErrorMessage("this cell contain another GameObject, please select a valid cell : ");
-            continue;
+            
         }
-         if(pos.GetCellNum() < 12 || pos.GetCellNum() > 88)
+        else if(pos.GetCellNum() < 12 || pos.GetCellNum() > 88)
         {
-             pGrid->PrintErrorMessage("You can't put elevator here, please select a valid cell from cell no 12 to 88: ");
-            continue;
+            pGrid->PrintErrorMessage("You can't put elevator here, please select a valid cell from cell no 12 to 88: ");
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
-      
-        valid = true;
-       
+        else {
+            valid = true;
+            return true;
+        }
     }
     return true;
 }
@@ -91,15 +84,7 @@ void AddElevatorAction::ReadActionParameters()
     
     // 1. Read a correct source cell position
     pOut->PrintMessage("New Elevator: Click on its Source Cell...");
-    CellPosition pos;
-    getValidCell(pos,false);
-    startPos = pos;
-    if (!getValidCell(startPos, 0))
-    {
-        cancelled = true;
-        return;
-    }
-   
+    if (!getValidCell(startPos, false)) { return; }
 
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
@@ -122,12 +107,8 @@ void AddElevatorAction::ReadActionParameters()
     {
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;
-        if (!getValidCell(targetPos, true))
-        {
-            cancelled = true;
-            return;
-        }
-        targetPositions[i] = targetPos;
+        getValidCell(targetPos,false);
+        targetPositions[i]=targetPos;
     }
 
     pOut->ClearStatusBar();
