@@ -190,10 +190,10 @@ void Grid::ClearGrid()
         for (int j = 0; j < NumHorizontalCells; j++)
         {
             CellList[i][j]->DeleteGameObject();
-            ResetAllPlayers();
+          
         }
     }
-    ResetAllPlayers();
+  
 }
 
 Elevator* Grid::GetNextElevator(const CellPosition & position)
