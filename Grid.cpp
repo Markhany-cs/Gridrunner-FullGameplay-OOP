@@ -186,6 +186,21 @@ Elevator* Grid::GetNextElevator(const CellPosition & position)
     return NULL;
 }
 
+void Grid::ConnectAllElevators()
+{
+        for (int i = NumVerticalCells - 1; i >= 0; i--)
+        {
+            for (int j = 0; j < NumHorizontalCells; j++)
+            {
+                Elevator* pElev = CellList[i][j]->HasElevator();
+                if (pElev != NULL)
+                    pElev->ConnectTargets(this);
+            }
+        }
+    }
+
+
+
 void Grid::UpdateInterface() const
 {
     if (UI.InterfaceMode == MODE_DESIGN)

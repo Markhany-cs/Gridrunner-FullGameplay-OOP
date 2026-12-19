@@ -9,6 +9,8 @@ class Elevator : public GameObject
     Cell** targetElevatorsCells; // Connected target elevator cells (1 to 4)
     int actualNumofConnectedElevators;
     int groupNo;
+    int loadedCount;
+    int loadedTargets[4];
 
 public:
     Elevator(const CellPosition& elevatorPos);
@@ -26,5 +28,10 @@ public:
     virtual void Save(ofstream & OutFile) override;
     virtual void Load(ifstream & InFile) override;
 
-    void formElevatorsGroup();  //Update all other elevators in the targetElevatorsCells to have the other elevators cells 
+    
+    void formElevatorsGroup();//Update all other elevators in the targetElevatorsCells to have the other elevators cells
+
+    void ConnectTargets(Grid*pGrid);
+
+
 };

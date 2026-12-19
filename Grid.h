@@ -58,7 +58,7 @@ public:
     Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not
     Card* HasCard(const CellPosition& pos) const;           // Checks if CellPosition has a Card. Returns pointer if Card, or NULL if not
     Elevator* GetNextElevator(const CellPosition& position); // Gets a Pointer to the first elevator after the passed "position"
-
+    void ConnectAllElevators();
     // File Persistence Delegation (No encapsulation breach)
    void SaveAll(ofstream& OutFile, ObjectType ObT);
    int CountObjects(ObjectType ObT) const;

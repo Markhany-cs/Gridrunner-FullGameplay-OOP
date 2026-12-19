@@ -5,6 +5,12 @@
 #include "Action.h"
 #include"ApplicationManager.h"
 #include"CellPosition.h"
+#include"Elevator.h"
+#include"CardOne.h"
+#include"CardTwo.h"
+#include"CardThree.h"
+#include"CardFour.h"
+#include"CardFive.h"
 
 
 LoadGridAction::LoadGridAction(ApplicationManager* pApp)
@@ -37,8 +43,38 @@ void LoadGridAction::Execute() {
 	 
 	int numElevators;
 	InFile >> numElevators;
+	for (int i = 0; i < numElevators; i++)
+	{
+		int cellnum;
+		InFile >> cellnum;
+		Elevator* pElev = new Elevator(CellPosition(cellnum));
+		pElev->Load(InFile);
+		pGrid->AddObjectToCell(pElev);
 
+		int numCards;
+		InFile >> numCards;
+		for (int i = 0; i < numCards; i++)
+		{
+			int cellnum,cardType;
+			InFile >>cardType>> cellnum;
+		 
+		
+				Card * pCard = NULL;
+				switch (cardType) {
+				case 1:pCard = new CardOne(CellPosition(cellnum)); break;
+				case 2:pCard = new CardTwo(CellPosition(cellnum)); break;
+				case 3:pCard = new CardThree(CellPosition(cellnum)); break;
+				case 4:pCard = new CardFour(CellPosition(cellnum)); break;
+				case 5:pCard = new CardFive(CellPosition(cellnum)); break;
+				}
 
+			
+			
+		}
+		
+		
+	}
+pGrid->ConnectAllElevators();
 
 
 
