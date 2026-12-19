@@ -40,16 +40,16 @@ bool AddCardAction::getValidCell(CellPosition& pos)
 		CellPosition p(x, y);
 		pos = p;
 		if (!pos.IsValidCell()) {
-			pOut->PrintMessage("Enter a Valid Cell");
+			pGrid->PrintErrorMessage("Enter a Valid Cell");
 		}
 		else if (!pos.isvalidtoputcard()) {
-			pOut->PrintMessage("Can't put a Card in Cells 1 or 99 Choose another Cell");
+			pGrid->PrintErrorMessage("Can't put a Card in Cells 1 or 99 Choose another Cell");
 		}
 		else if(pGrid->Getcell(pos)->HasElevator()) {
-			pOut->PrintMessage("This Cell Has an Elevator Choose another Cell");
+			pGrid->PrintErrorMessage("This Cell Has an Elevator Choose another Cell");
 		}
 		else if (pGrid->Getcell(pos)->HasCard()) {
-			pOut->PrintMessage("This Cell Has an Card Choose another Cell");
+			pGrid->PrintErrorMessage("This Cell Has an Card Choose another Cell");
 		}
 		else {
 			

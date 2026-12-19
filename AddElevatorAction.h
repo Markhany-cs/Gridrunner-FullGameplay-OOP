@@ -20,6 +20,6 @@ public:
 
     virtual void ReadActionParameters(); // Prompts user and reads elevator cell coordinates & target count
     virtual void Execute(); // Validates inputs, creates Elevator object, and adds it to the grid
-    virtual void CancelAction();  //Cancel the add elevator action.
+    //virtual void CancelAction();  //Cancel the add elevator action.
     virtual ~AddElevatorAction(); // Virtual Destructor
 };
