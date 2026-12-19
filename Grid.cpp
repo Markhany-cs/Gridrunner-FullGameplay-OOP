@@ -189,11 +189,19 @@ void Grid::ClearGrid()
     {
         for (int j = 0; j < NumHorizontalCells; j++)
         {
-            CellList[i][j]->DeleteGameObject();
-          
+            GameObject* pObj = CellList[i][j]->GetGameObject();
+            if (pObj != NULL)
+            {
+       
+                if (dynamic_cast<Card*>(pObj) || dynamic_cast<Elevator*>(pObj))
+                {
+                    CellList[i][j]->SetGameObject(NULL);
+                  
+                }
+            }
         }
+        
     }
-  
 }
 
 Elevator* Grid::GetNextElevator(const CellPosition & position)
