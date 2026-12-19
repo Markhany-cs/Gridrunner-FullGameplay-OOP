@@ -40,7 +40,7 @@ void CardTwo::Apply(Grid* pGrid, Player* pPlayer)
 {
     pGrid->PrintErrorMessage("You have reached Card 2. Click to continue ...");
     int currentWallet = pPlayer->GetWallet();
-    pPlayer->SetWallet(currentWallet + walletAmount);
+    pPlayer->SetWallet(currentWallet + walletAmount+10); //added 10 because when execute it add the value -10
     pGrid->PrintErrorMessage("Card 2 executed: Added " + to_string(walletAmount) + " coins to your wallet.");
 }
 void CardTwo::Save(ofstream& OutFile)

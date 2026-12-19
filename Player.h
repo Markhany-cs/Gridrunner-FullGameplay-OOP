@@ -62,11 +62,6 @@ public:
 	                            // for example: P0(wallet, turnCount)
 
 
-	//bonus-LOJY
-	void ApplyPoison(Player* attacker);
-	void poisonEffect(int diceValue);
-	bool LaunchSpecialAttack(Grid* pGrid);
-
 	void Reset();
 };
 

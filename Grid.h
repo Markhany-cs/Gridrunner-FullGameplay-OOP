@@ -52,7 +52,7 @@ public:
 
     void AdvanceCurrentPlayer();
     Player* GetCurrentPlayer() const;
-    void PoisonPlayer(int victimnum, Player* attacker);  //addedforbonus-LOJY
+ 
 
 
     void ResetAllPlayers();

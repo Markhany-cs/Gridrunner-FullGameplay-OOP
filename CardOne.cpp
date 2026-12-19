@@ -47,8 +47,17 @@ void CardOne::Apply(Grid* pGrid, Player* pPlayer)
 {
     pGrid->PrintErrorMessage("You have reached Card 1. Click to continue ...");
     int currentWallet = pPlayer->GetWallet();
-    pPlayer->SetWallet(currentWallet - walletAmount);
-    pGrid->PrintErrorMessage("Card 1 executed: Deducted " + to_string(walletAmount) + " coins from your wallet.");
+    if (pPlayer->GetWallet() < walletAmount)
+    {
+        pPlayer->SetWallet(0);
+        pGrid->PrintErrorMessage("Card 1 executed: Deducted " + to_string(currentWallet) + " only coins from your wallet bec you dont have " + to_string(walletAmount) + "...Presss anywhere to continue:");
+    }
+    else
+    {
+     pPlayer->SetWallet(currentWallet - walletAmount);
+     pGrid->PrintErrorMessage("Card 1 executed: Deducted " + to_string(walletAmount) + " coins from your wallet...Presss anywhere to continue:");
+    }
+   
 }
 
 void CardOne::Save(ofstream & OutFile)

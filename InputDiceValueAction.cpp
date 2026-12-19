@@ -42,7 +42,9 @@ void InputDiceValueAction::Execute()
 		{
 			// 3- Move the currentPlayer using function Move of class player
 			mine->Move(pManager->GetGrid(), diceNumber);
-			mine->SetWallet(mine->GetWallet() - 5 * diceNumber);
+			int current=mine->GetWallet();
+			int minus = 5 * diceNumber;
+			mine->SetWallet(current - minus);
 			// 4- Advance the current player number of pGrid
 			if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns()) //so the game will give another turn to him bec no advancecurrenplayer is called
 			{

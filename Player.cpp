@@ -108,8 +108,6 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	    else
 	    {
 		justRolledDiceNum = diceNumber;
-		//addedforbonus-lojy
-		if(!LaunchSpecialAttack(pGrid))
 		wallet += (10 * justRolledDiceNum);
 		turnCount = 0;
 		return;
@@ -119,8 +117,6 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	{
 		SkipTurns--;
 		turnCount++;
-		//addedforbonus-lojy
-		poisonEffect(diceNumber);
 		pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
 		return;
 
@@ -171,48 +167,6 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(turnCount) + ")";
 }
 
-void Player::ApplyPoison(Player* attacker)
-{
-	poisonTurns = 5;
-	poisonedBy = attacker;
-}
-
-void Player::poisonEffect(int diceValue)
-{
-	if (poisonTurns <= 0)
-		return; 
-		wallet -= diceValue;
-		poisonedBy->SetWallet(poisonedBy->GetWallet() + diceValue);
-		poisonTurns--;
-		if (poisonTurns == 0)
-			poisonedBy = NULL;
-
-
-}
-
-bool Player::LaunchSpecialAttack(Grid* pGrid)
-{if (usedSpecialAttack)
-	return false;
-
-Output* pOut = pGrid->GetOutput();
-Input* pIn = pGrid->GetInput();
-
-pOut->PrintMessage("Do you wish to launch a special attack instead of recharging? Enter Y to attack .");
-string answer = pIn->GetString(pOut);
-if (answer != "Y")
-return false;
-
-pOut->PrintMessage("The number of the player you want to poison (0 to 3)");
-int victimnum = pIn->GetInteger(pOut);
-if (victimnum >= 0 && victimnum < 4 && victimnum != playerNum)
-{
-	pGrid->PoisonPlayer(victimnum, this);
-	usedSpecialAttack = true;
-	return true;
-}
-pGrid->PrintErrorMessage("Invalid player.No attack launche.Click to continue...");
-return false;
-}
 
 void Player::Reset()
 {
