@@ -183,7 +183,9 @@ const color DARKRED = color(139, 0, 0);
 const color LIGHTGREEN = color(144, 238, 144);
 const color DARKBG(29, 37, 48);
 const color SOFTPEACH(247, 211, 173);
-
+const color NEON_CYAN(34, 229, 255);
+const color DARKTEAL(0, 90, 110);
+const color DEEPMIDNIGHT(12, 18, 32);
 
 
 #endif //COLOR_H
