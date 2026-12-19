@@ -94,7 +94,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	// 1- Increment the turnCount 
 	turnCount++;
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
-	if (turnCount == 4)
+	if (turnCount >= 4)
 	{
 		if (SkipTurns > 0)
 		{
@@ -117,6 +117,12 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	{
 		SkipTurns--;
 		turnCount++;
+		if (turnCount >= 4) {
+			justRolledDiceNum = diceNumber;
+			wallet += (10 * justRolledDiceNum);
+			turnCount = 0;
+			return;
+		}
 		pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
 		return;
 
