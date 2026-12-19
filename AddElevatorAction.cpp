@@ -35,12 +35,13 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
 
         int x = -1; int y = -1;
         pIn->GetPointClicked(x,y);
+
         if (pIn->IsCancel(x,y))
         {
             CancelAction();
             return;
         }
-        CellPosition p(x, y);
+        CellPosition p((y - UI.ToolBarHeight) / UI.CellHeight, x / UI.CellWidth);
         pos = p;
     
         //General Validation
@@ -55,21 +56,21 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
          {
            if (startPos.GetCellNum() == pos.GetCellNum())
            {
-               pOut->PrintMessage("this cell is the source elevator, please select a valid cell : ");
-               pos = pIn->GetCellClicked();
+               pGrid->PrintErrorMessage("this cell is the source elevator, please select a valid cell...: ");
+               continue;
            }
             
          }
         //Check if it contains another GameObject
-        while (pGrid->Getcell(pos)->HasElevator()!=NULL || pGrid->Getcell(pos)->HasCard()!=NULL)
+        if (pGrid->Getcell(pos)->HasElevator()!=NULL || pGrid->Getcell(pos)->HasCard()!=NULL)
         {
-            pOut->PrintMessage("this cell contain another GameObject, please select a valid cell : ");
-            pos = pIn->GetCellClicked();
+            pGrid->PrintErrorMessage("this cell contain another GameObject, please select a valid cell : ");
+            continue;
         }
-        while (pos.GetCellNum() < 12 || pos.GetCellNum() > 88)
+         if(pos.GetCellNum() < 12 || pos.GetCellNum() > 88)
         {
-            pOut->PrintMessage("You can't put elevator here, please select a valid cell from cell no 12 to 88: ");
-            pos = pIn->GetCellClicked();
+             pGrid->PrintErrorMessage("You can't put elevator here, please select a valid cell from cell no 12 to 88: ");
+            continue;
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
