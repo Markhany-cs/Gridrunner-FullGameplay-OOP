@@ -29,7 +29,7 @@ void CardFive::ReadCardParameters(Grid* pGrid)
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
 
-    pOut->PrintMessage("New CardFive: Enter number of steps to make landing player wall forward:");
+    pOut->PrintMessage("New CardFive: Enter number of steps to make landing player walk forward:");
     stepcount = pIn->GetInteger(pOut);
 
     while (stepcount <= 0)
