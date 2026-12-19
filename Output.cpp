@@ -181,6 +181,7 @@ void Output::CreatePlayModeToolBar() const
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
 	MenuItemImages[ITM_New_game] = "images\\New_game.jpg";
 	MenuItemImages[ITM_Input_Dice_value] = "images\\Menu_InputDice.jpg";
+	MenuItemImages[ITM_Poison] = "images\\Poison.jpg";
 	
 
 	for (int i = 0; i < PLAY_ITM_COUNT; i++)
