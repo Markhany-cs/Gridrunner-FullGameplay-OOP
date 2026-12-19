@@ -220,7 +220,10 @@ void Player::Reset()
 	SkipTurns = 0;
 	ExtraTurn = 0;
 	justRolledDiceNum = 0;
-	
+	poisonTurns = 0;
+	poisonedBy = NULL;
+	usedSpecialAttack = false;
+	SetCell(0);
 	
 }
 	
