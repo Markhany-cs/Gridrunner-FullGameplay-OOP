@@ -9,6 +9,7 @@ AddElevatorAction::AddElevatorAction(ApplicationManager *pApp) : Action(pApp)
 {
     // Initializes the pManager pointer of Action via base class constructor
     actualNumberOftargetPositions = 0;
+    cancelled = false;
 }
 
 AddElevatorAction::~AddElevatorAction()
@@ -28,7 +29,8 @@ bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
     Output* pOut = pGrid->GetOutput();
     Input* pIn = pGrid->GetInput();
 
-    
+   
+ 
     bool valid = false;
     while (!valid)
     {
@@ -75,7 +77,9 @@ bool AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
       
         valid = true;
+       
     }
+    return true;
 }
 //Done by mark
 void AddElevatorAction::ReadActionParameters()
@@ -90,6 +94,12 @@ void AddElevatorAction::ReadActionParameters()
     CellPosition pos;
     getValidCell(pos,false);
     startPos = pos;
+    if (!getValidCell(startPos, 0))
+    {
+        cancelled = true;
+        return;
+    }
+   
 
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
@@ -112,20 +122,24 @@ void AddElevatorAction::ReadActionParameters()
     {
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;
-        getValidCell(targetPos,true);
-        targetPositions[i]=targetPos;
+        if (!getValidCell(targetPos, true))
+        {
+            cancelled = true;
+            return;
+        }
+        targetPositions[i] = targetPos;
     }
 
-    // Clear status bar after reading inputs
     pOut->ClearStatusBar();
 }
+
 
 // Execute the action
 void AddElevatorAction::Execute() 
 {
     // 1. Read parameters first
     ReadActionParameters();
-
+    if (cancelled) return;
 
     // 2. Create Source Elevator object and Target Elevator objects with parameters read
     Elevator* pSourceElevator = new Elevator(startPos);
