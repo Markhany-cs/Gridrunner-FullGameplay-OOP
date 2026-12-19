@@ -219,7 +219,7 @@ void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
 	int cellStartY = GetCellStartY(cellPos);
 
 	pWind->SetPen(UI.GridLineColor, 1);
-	if (cardNum == -1)  //send -1 to draw emptu cell // used in delete
+	if (cardNum == -1)  //send -1 to draw empty cell // used in delete
 		pWind->SetBrush(UI.CellColor_NoCard);
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
