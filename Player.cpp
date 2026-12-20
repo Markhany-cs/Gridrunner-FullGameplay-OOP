@@ -85,10 +85,7 @@ void Player::ClearDrawing(Output* pOut) const
 
 void Player::Move(Grid * pGrid, int diceNumber)
 {
-
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 	//Done by Mark
-	
 	// 1- Increment the turnCount 
 	turnCount++;
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
@@ -127,9 +124,11 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		justRolledDiceNum = diceNumber;
 		CellPosition newPos;
 		newPos = CellPosition::GetCellPositionFromNum(pCell->GetCellPosition().GetCellNum() + justRolledDiceNum); //the past cell num + the dice
+
 		CellPosition last;
 		last = CellPosition::GetCellPositionFromNum(99); //the num of the last cell
 		int cellnum = pCell->GetCellPosition().GetCellNum() + justRolledDiceNum;
+
 		if (cellnum > 99) //if the dice will make him go out of the grid
 		{
 			stepCount = stepCount + (99 - pCell->GetCellPosition().GetCellNum());
@@ -153,8 +152,6 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	{
 		pCell->GetGameObject()->Apply(pGrid,this);
 	}
-	//7- Check if the player reached the end cell of the whole game
-	
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const
