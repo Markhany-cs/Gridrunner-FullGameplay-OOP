@@ -54,9 +54,6 @@ void Elevator::formElevatorsGroup()
 
     }
 }
-
-
-
 ///Done by mark
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
@@ -96,8 +93,8 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 
                 }
             }
-            //      to apply the rule or he does not have enough coins, move him to the downward exit elevator.
-            //  --> Apply the actual Mmvement to the chosen exit elevator cell grid.
+            //to apply the rule or he does not have enough coins, move him to the downward exit elevator.
+            // Apply the actual Movement to the chosen exit elevator cell grid.
   
             else
             {
@@ -128,8 +125,6 @@ void Elevator::Save(ofstream& OutFile)
         OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
     OutFile << endl;
 }
-
-
 //Done LOJY
 void Elevator::Load(ifstream& InFile)
 {
@@ -137,7 +132,6 @@ void Elevator::Load(ifstream& InFile)
     for (int i = 0; i < loadedCount; i++)
         InFile >> loadedTargets[i];
 }
-
 void Elevator::ConnectTargets(Grid* pGrid)
 {
     for (int i = 0; i < loadedCount; i++)
