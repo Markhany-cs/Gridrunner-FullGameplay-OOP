@@ -85,7 +85,9 @@ void LoadGridAction::Execute() {
 
 				}
 			}
+		pGrid->PrintErrorMessage("Grid loaded succesfully.Click to continue...");
 			InFile.close();
+
 		}
 
 

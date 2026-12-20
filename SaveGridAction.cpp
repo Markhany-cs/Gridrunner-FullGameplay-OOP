@@ -44,7 +44,7 @@ void SaveGridAction::Execute() {
 	pGrid->SaveAll(Outfile, Elevator_Type);
 	Outfile << pGrid->CountObjects(Card_Type) << endl;
 	pGrid->SaveAll(Outfile, Card_Type);
-	
+	pGrid->PrintErrorMessage("Grid saved succesfully.Click to continue...");
 	Outfile.close();
 
 }
