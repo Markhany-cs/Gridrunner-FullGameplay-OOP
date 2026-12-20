@@ -171,7 +171,7 @@ void Grid::ResetAllPlayers()
 
         PlayerList[i]->Reset();
     }
-    for (int i = 0; i < MaxPlayerCount; i++)
+    for (int i = 0; i < MaxPlayerCount; i++) //bec if they are on same loop, only one player will be drawn
     {
         PlayerList[i]->Draw(pOut);
     }
