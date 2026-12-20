@@ -38,12 +38,13 @@ void Elevator::AddTargetElevatorCell(Cell* c)
     actualNumofConnectedElevators++;
 }
 
-//TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
+//Done by mark
+//make the all elevators connected togther
 void Elevator::formElevatorsGroup()
 {
     for (int i = 0; i < actualNumofConnectedElevators; i++)
     {
-        Elevator* m = targetElevatorsCells[i]->HasElevator();
+        Elevator* m = targetElevatorsCells[i]->HasElevator(); //return the elevator in that cell
         m->AddTargetElevatorCell(gameObjectCell);
         for (int j = 0; j < actualNumofConnectedElevators; j++)
         {
