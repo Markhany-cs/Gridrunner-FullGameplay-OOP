@@ -74,9 +74,9 @@ bool Player::HasExtraTurns()
 void Player::ClearDrawing(Output* pOut) const
 {
 	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
-	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
-	pCell->DrawCellOrCard(pOut);
-	pCell->DrawElevator(pOut);
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor); //to draw circle with the cell color
+	pCell->DrawCellOrCard(pOut); // to draw card instead of the player
+	pCell->DrawElevator(pOut);   // to draw elevator instead of the player
 	//Done by Mark.
 
 }
@@ -97,7 +97,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		if (SkipTurns > 0)
 		{
 			SkipTurns--;
-			wallet += 30;
+			wallet += 30; //because in the turn number 4 he must increase his wallet
 			turnCount = 0;
 			pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
 			return;
@@ -111,32 +111,26 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		return;
 	     }
 	}
-	if (SkipTurns > 0) 
+	if (SkipTurns > 0) //in normal turns not in the 4th turn
 	{
 		SkipTurns--;
-		if (turnCount >= 4) {
-			justRolledDiceNum = diceNumber;
-			wallet += (10 * justRolledDiceNum);
-			turnCount = 0;
-			return;
-		}
 		pGrid->PrintErrorMessage("Turn canceled! Turns left to lose: " + to_string(SkipTurns) + ". Click to continue ...");
 		return;
 
 	}
-	if (pGrid->GetCurrentPlayer()->GetWallet() <= 0)
+	if (pGrid->GetCurrentPlayer()->GetWallet() <= 0)  //if the wallet==0 the player will not move
 	{
 		pGrid->PrintErrorMessage("You cant move this turn because you have no money ... Click to continue ...");
 		return;
 	}
-
+	//the normal move (if the past condetions is not true
 		justRolledDiceNum = diceNumber;
 		CellPosition newPos;
-		newPos = CellPosition::GetCellPositionFromNum(pCell->GetCellPosition().GetCellNum() + justRolledDiceNum);
+		newPos = CellPosition::GetCellPositionFromNum(pCell->GetCellPosition().GetCellNum() + justRolledDiceNum); //the past cell num + the dice
 		CellPosition last;
-		last = CellPosition::GetCellPositionFromNum(99);
+		last = CellPosition::GetCellPositionFromNum(99); //the num of the last cell
 		int cellnum = pCell->GetCellPosition().GetCellNum() + justRolledDiceNum;
-		if (cellnum > 99)
+		if (cellnum > 99) //if the dice will make him go out of the grid
 		{
 			stepCount = stepCount + (99 - pCell->GetCellPosition().GetCellNum());
 			pGrid->UpdatePlayerCell(this, last);
@@ -148,7 +142,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		}
 
 	//3-Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos"
-	pGrid->UpdatePlayerCell(this, pCell->GetCellPosition());
+	//pGrid->UpdatePlayerCell(this, pCell->GetCellPosition());
 
 	// 6- Apply() the game object of the reached cell
 	if (pCell->HasElevator())
