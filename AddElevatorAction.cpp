@@ -134,7 +134,7 @@ void AddElevatorAction::Execute()
     for (int i = 0; i < actualNumberOftargetPositions; i++)
     {
         Cell* TargetCell= pGrid->AddObjectToCell(pTargetElevators[i]);
-        pSourceElevator->AddTargetElevatorCell(TargetCell);
+        pSourceElevator->AddTargetElevatorCell(TargetCell); //to make source know its targets
     }
     //4.Form the elevator group
     pSourceElevator->formElevatorsGroup();
