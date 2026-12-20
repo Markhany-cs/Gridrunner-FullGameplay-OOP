@@ -12,6 +12,7 @@ void NewGameAction::ReadActionParameters() {
 
 void NewGameAction::Execute() {
 	Grid* pGrid = pManager->GetGrid();
+	
 	pGrid->ResetAllPlayers();
 }
 

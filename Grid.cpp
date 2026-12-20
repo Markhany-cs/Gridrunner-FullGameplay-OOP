@@ -167,9 +167,13 @@ void Grid::ResetAllPlayers()
     {
         PlayerList[i]->ClearDrawing(pOut);
         PlayerList[i]->SetCell(CellList[NumVerticalCells - 1][0]);
-        PlayerList[i]->Draw(pOut);
+       
 
         PlayerList[i]->Reset();
+    }
+    for (int i = 0; i < MaxPlayerCount; i++)
+    {
+        PlayerList[i]->Draw(pOut);
     }
   
     currPlayerNumber = 0;
