@@ -25,7 +25,7 @@ void CardTwo::ReadCardParameters(Grid* pGrid)
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
 
-    pOut->PrintMessage("New CardTwo: Enter amount of coins to Add to landing player:");
+    pOut->PrintMessage("New CardTwo: Enter amount of coins to Add to landing player :");
     walletAmount = pIn->GetInteger(pOut);
 
     while (walletAmount <= 0)
