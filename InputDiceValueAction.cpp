@@ -51,7 +51,7 @@ void InputDiceValueAction::Execute()
 			// 4- Advance the current player number of pGrid
 			if (pManager->GetGrid()->GetCurrentPlayer()->HasExtraTurns()) //the game will give another turn to him bec no advancecurrenplayer is called
 			{
-				pManager->GetGrid()->GetCurrentPlayer()->SetExtraTurn(false);
+				pManager->GetGrid()->GetCurrentPlayer()->SetExtraTurn(false); 
 			}
 			else {  // get the next player to play his turn
 				
