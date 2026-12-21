@@ -24,7 +24,7 @@ void InputDiceValueAction::Execute()
 	else
 	{
 
-		if (pManager->GetGrid()->GetCurrentPlayer()->GetTurnCount() == 3)
+		if (pManager->GetGrid()->GetCurrentPlayer()->GetTurnCount() == 3) //if the turn count is 4 i cant input dice value
 		{
 
 			pManager->GetGrid()->PrintErrorMessage("You cant input a value bec its the 4th turn so you will get random value , click to continue...");
