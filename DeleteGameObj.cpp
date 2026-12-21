@@ -15,7 +15,7 @@ void DeleteGameObj::ReadActionParameters() {
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 	pOut->PrintMessage("Click on the cell that contains the object to delete");
-	cellpos = pIn->GetCellClicked();
+	cellpos = pIn->GetCellClicked(); //converts the user click into a cell position
 	pOut->ClearStatusBar();
 
 }

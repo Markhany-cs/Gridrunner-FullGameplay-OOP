@@ -33,6 +33,8 @@ void SaveGridAction::ReadActionParameters() {
 }
 void SaveGridAction::Execute() {
 	ReadActionParameters();
+	if(cancelled)
+		return;
 	Grid* pGrid = pManager->GetGrid();
 	ofstream Outfile("Saved_grids\\" + fileName + ".txt");
 	if (!Outfile.is_open())

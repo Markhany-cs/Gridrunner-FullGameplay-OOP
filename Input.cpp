@@ -119,7 +119,7 @@ CellPosition Input::GetCellFromPoint(int x, int y) const
 	CellPosition cellPos;   // (-1,-1)
 	if (x >= 0 && y >= UI.ToolBarHeight && y < UI.height - UI.StatusBarHeight)
 	{
-		cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
+		cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight); // pixel coordinates of x and y onto a row and column
 		cellPos.SetHCell(x / UI.CellWidth);
 	}
 	return cellPos;
