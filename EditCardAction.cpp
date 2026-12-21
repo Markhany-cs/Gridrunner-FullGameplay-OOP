@@ -24,29 +24,33 @@ bool EditCardAction::getValidCell(CellPosition& pos)
 	Input* pIn = pGrid->GetInput();
 
 
-	bool valid = false;
-	while (!valid)
+
+	while (true)
 	{
 		int x = -1; int y = -1;
 		pIn->GetPointClicked(x, y);
+		
 		if (pIn->IsCancel(x, y))
 		{
 			CancelAction();
 			return false;
 		}
 		CellPosition p(x, y);
-		Cell* pCell = new Cell(p);
-		if (p.IsValidCell() == false) {
+		pos = p;
+		if (!pos.IsValidCell()) {
 			pGrid->PrintErrorMessage("Enter a Valid Cell");
 		}
-		else if (pGrid->Getcell(p)->HasCard()&& (pGrid->Getcell(p)->HasCard3() || pGrid->Getcell(p)->HasCard4())) {
+		else if (!pGrid->Getcell(pos)->HasCard()) {
+			pGrid->PrintErrorMessage("This Cell Has No Card in it. The action has been cancelled");
+			return false;
+		}
+		else if (pGrid->Getcell(pos)->HasCard()&& (pGrid->Getcell(pos)->HasCard3() || pGrid->Getcell(pos)->HasCard4())) {
 			pGrid->PrintErrorMessage("This Card Has No Parameters. The action has been cancelled");
 				//CancelAction();
 				return false;
 		}
 		else {
-			pos = p;
-			valid = true;
+			return true;
 		}
 	}
 
@@ -60,7 +64,7 @@ void EditCardAction::ReadActionParameters()
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
-	pOut->PrintMessage("Choose a cell to put the card in..");
+	pOut->PrintMessage("Choose a card to edit..");
 	if (!getValidCell(cardPosition))
 		return;
 	Card* pCard = pGrid->Getcell(cardPosition)->HasCard();

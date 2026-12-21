@@ -26,8 +26,8 @@ bool AddCardAction::getValidCell(CellPosition& pos)
 	Output* pOut = pGrid->GetOutput();
 	Input* pIn = pGrid->GetInput();
 
-	bool valid = false;
-	while (!valid)
+
+	while (true)
 	{
 		int x = -1; int y = -1;
 		pIn->GetPointClicked(x, y);
@@ -52,7 +52,6 @@ bool AddCardAction::getValidCell(CellPosition& pos)
 		}
 		else {
 			
-			valid = true;
 			return true;
 		}
 		
