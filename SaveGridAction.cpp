@@ -14,7 +14,14 @@ void SaveGridAction::ReadActionParameters() {
 	Grid* pGrid = pManager->GetGrid();
 	Input* pIn = pGrid->GetInput();
 	Output* pOut = pGrid->GetOutput();
-	pOut->PrintMessage("Enter file name to save the grid: ");
+	pOut->PrintMessage("Click anywhere then Enter file name to save the grid: ");
+	int x = -1; int y = -1;
+	pIn->GetPointClicked(x, y);
+	if (pIn->IsCancel(x, y))
+	{
+		CancelAction();
+		return;
+	}
 	fileName = pIn->GetString(pOut);
 	if (fileName.empty())
 	{
@@ -37,7 +44,7 @@ void SaveGridAction::Execute() {
 	pGrid->SaveAll(Outfile, Elevator_Type);
 	Outfile << pGrid->CountObjects(Card_Type) << endl;
 	pGrid->SaveAll(Outfile, Card_Type);
-	
+	pGrid->PrintErrorMessage("Grid saved succesfully.Click to continue...");
 	Outfile.close();
 
 }

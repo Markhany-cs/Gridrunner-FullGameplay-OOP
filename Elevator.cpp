@@ -38,12 +38,13 @@ void Elevator::AddTargetElevatorCell(Cell* c)
     actualNumofConnectedElevators++;
 }
 
-//TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
+//Done by mark
+//make the all elevators connected togther
 void Elevator::formElevatorsGroup()
 {
     for (int i = 0; i < actualNumofConnectedElevators; i++)
     {
-        Elevator* m = targetElevatorsCells[i]->HasElevator();
+        Elevator* m = targetElevatorsCells[i]->HasElevator(); //return the elevator in that cell
         m->AddTargetElevatorCell(gameObjectCell);
         for (int j = 0; j < actualNumofConnectedElevators; j++)
         {
@@ -53,9 +54,6 @@ void Elevator::formElevatorsGroup()
 
     }
 }
-
-
-
 ///Done by mark
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
@@ -95,8 +93,8 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 
                 }
             }
-            //      to apply the rule or he does not have enough coins, move him to the downward exit elevator.
-            //  --> Apply the actual Mmvement to the chosen exit elevator cell grid.
+            //to apply the rule or he does not have enough coins, move him to the downward exit elevator.
+            // Apply the actual Movement to the chosen exit elevator cell grid.
   
             else
             {
@@ -127,8 +125,6 @@ void Elevator::Save(ofstream& OutFile)
         OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
     OutFile << endl;
 }
-
-
 //Done LOJY
 void Elevator::Load(ifstream& InFile)
 {
@@ -136,7 +132,6 @@ void Elevator::Load(ifstream& InFile)
     for (int i = 0; i < loadedCount; i++)
         InFile >> loadedTargets[i];
 }
-
 void Elevator::ConnectTargets(Grid* pGrid)
 {
     for (int i = 0; i < loadedCount; i++)

@@ -17,19 +17,18 @@ void RollDiceAction::ReadActionParameters()
 void RollDiceAction::Execute()
 {
 	///Done by mark
-	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
+	// 1- Check if the Game is ended 
 	if (pManager->GetGrid()->GetEndGame())
 	{
-
 		pManager->GetGrid()->PrintErrorMessage("Game is over! You can't input a dice value. Start a new game. Click to continue ...");
 	}
 
-	// -- If not ended, do the following --:
+	// -- If not ended
 	else
 	{
 		// 1- Generate a random number from 1 to 6 --> This step is done for you
 		
-		int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
+		int diceNumber = 1 + rand() % 6; // from 1 to 6 
 		pManager->GetOutput()->PrintMessage("you got " + std::to_string(diceNumber));
 		// 2- Get the "current" player from pGrid
 		Player* mine;

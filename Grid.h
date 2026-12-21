@@ -19,6 +19,7 @@ class Player;
 
 class Grid
 {
+
     Output* pOut;
     Input* pIn;
 

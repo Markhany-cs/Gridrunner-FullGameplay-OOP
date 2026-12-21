@@ -6,6 +6,7 @@
 using namespace std;
 class LoadGridAction :public Action {
 	string fileName;
+	
 public:
 	LoadGridAction(ApplicationManager* pApp);
 	virtual void ReadActionParameters();

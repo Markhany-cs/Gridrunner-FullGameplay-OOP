@@ -76,7 +76,7 @@ void AddCardAction::ReadActionParameters()
 		return;
 	
 	// 3- Read a correct "cardNumber" parameter and set its data member
-	pOut->PrintMessage("Enter a Card Number from 1 to 6: ");
+	pOut->PrintMessage("Click any where then Enter a Card Number from 1 to 6: ");
 	int x = -1; int y = -1;
 	pIn->GetPointClicked(x, y);
 	if (pIn->IsCancel(x, y))

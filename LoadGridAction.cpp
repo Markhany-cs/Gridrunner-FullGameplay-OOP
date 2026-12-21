@@ -20,7 +20,14 @@ void LoadGridAction::ReadActionParameters() {
 	Grid* pGrid = pManager->GetGrid();
 	Input* pIn = pGrid->GetInput();
 	Output* pOut = pGrid->GetOutput();
-	pOut->PrintMessage("Enter file name to load the grid: ");
+	pOut->PrintMessage("Click anywhere then Enter file name to load the grid: ");
+	int x = -1; int y = -1;
+	pIn->GetPointClicked(x, y);
+	if (pIn->IsCancel(x, y))
+	{
+		CancelAction();
+		return;
+	}
 	fileName = pIn->GetString(pOut);
 	pOut->ClearStatusBar();
 }
@@ -78,7 +85,9 @@ void LoadGridAction::Execute() {
 
 				}
 			}
+		pGrid->PrintErrorMessage("Grid loaded succesfully.Click to continue...");
 			InFile.close();
+
 		}
 
 
