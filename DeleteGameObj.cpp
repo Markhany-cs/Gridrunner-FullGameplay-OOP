@@ -17,7 +17,6 @@ void DeleteGameObj::ReadActionParameters() {
 	pOut->PrintMessage("Click on the cell that contains the object to delete");
 	cellpos = pIn->GetCellClicked();
 	pOut->ClearStatusBar();
-
 }
 void DeleteGameObj::Execute() {
 	ReadActionParameters();

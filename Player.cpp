@@ -48,10 +48,7 @@ void Player::Draw(Output* pOut) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
 	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
-
-	///TODO: use the appropriate output function to draw the player with "playerColor"
 	//Done by Mark
-
 }
 void  Player::SetSkipTurns(int s)
 {
@@ -74,6 +71,7 @@ bool Player::HasExtraTurns()
 void Player::ClearDrawing(Output* pOut) const
 {
 	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
+
 	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor); //to draw circle with the cell color
 	pCell->DrawCellOrCard(pOut); // to draw card instead of the player
 	pCell->DrawElevator(pOut);   // to draw elevator instead of the player
